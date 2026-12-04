@@ -1,0 +1,1870 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8ed">
+  <title>Brainy Bunch — Your Study Club</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #29251f;
+      --muted: #766e61;
+      --accent: #ff5d38;
+      --accent-dark: #d83f27;
+      --lavender: #ffc4e1;
+      --pink: #ffd1dc;
+      --line: #2c2923;
+      --lime: #b9f45a;
+      --blue: #75dcff;
+      --white: #fff;
+      --green: #579879;
+      --shadow: 9px 10px 0 #29251f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 54px 24px 64px;
+      background:
+        radial-gradient(circle at 9% 13%, #75dcff 0 8px, transparent 9px),
+        radial-gradient(circle at 92% 19%, #ff6e9f 0 11px, transparent 12px),
+        radial-gradient(circle at 8% 83%, #b9f45a 0 9px, transparent 10px),
+        radial-gradient(circle at 94% 80%, #ad91ff 0 7px, transparent 8px),
+        #fff8fc;
+      color: var(--ink);
+      font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    button, input { font: inherit; }
+    .shell { width: min(100%, 1480px); margin: 0 auto; }
+    .brand { position: relative; margin-bottom: 38px; text-align: center; }
+    .settings-open { position: absolute; top: 0; right: 2px; display: grid; width: 48px; height: 48px; align-content: center; justify-items: center; gap: 5px; padding: 8px; border: 2px solid var(--ink); border-radius: 15px; background: #fff; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+    .settings-open:hover { transform: rotate(4deg) scale(1.04); background: var(--blue); }
+    .settings-open span { display: block; width: 21px; height: 3px; border-radius: 3px; background: var(--ink); }
+    .brand-mark {
+      display: inline-grid; width: 78px; height: 78px; place-items: center;
+      margin-bottom: 17px; border: 3px solid var(--ink); border-radius: 26px; background: var(--lime); font-size: 42px;
+      box-shadow: 6px 6px 0 var(--ink); transform: rotate(-8deg);
+    }
+    .eyebrow { display: inline-block; margin: 0 0 14px; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 999px; background: var(--blue); color: var(--ink); font-size: .74rem; font-weight: 950; letter-spacing: .12em; text-transform: uppercase; transform: rotate(-3deg); box-shadow: 3px 3px 0 var(--ink); }
+    h1 { margin: 0; font-size: clamp(2.8rem, 9vw, 5.1rem); font-weight: 1000; line-height: .98; letter-spacing: -.075em; text-transform: uppercase; text-shadow: 4px 4px 0 var(--lavender), 7px 7px 0 var(--ink); }
+    .tagline { max-width: 38rem; margin: 20px auto 0; color: var(--muted); font-size: 1.08rem; font-weight: 700; line-height: 1.5; }
+    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, 380px); align-items: start; gap: 30px; }
+    .card { overflow: visible; border: 3px solid var(--ink); border-radius: 30px; background: #fffefa; box-shadow: 11px 12px 0 var(--ink); }
+    .form-section { padding: 36px 38px 32px; }
+    .section-heading { display: flex; align-items: center; gap: 11px; margin: 0 0 24px; font-size: 1.12rem; font-weight: 900; }
+    .section-heading span { font-size: 1.2rem; }
+    .form-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 19px 16px; }
+    .subject-field { grid-column: span 2; }
+    .category-field { grid-column: 1 / -1; }
+    .category-picker { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .category-choice { display: grid; min-height: 84px; align-content: center; justify-items: start; gap: 8px; padding: 12px 13px; border: 2px solid var(--ink); border-radius: 20px 18px 23px 17px; background: #fff; color: var(--ink); text-align: left; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s, filter .22s; }
+    .category-choice:nth-child(even) { border-radius: 17px 23px 18px 22px; }
+    .category-choice:hover { transform: translateY(-3px) rotate(-1.5deg); filter: saturate(1.08); }
+    .category-choice:active { transform: translateY(1px) scale(.98); }
+    .category-choice:focus-visible { outline: 3px solid #ff5d8f; outline-offset: 3px; }
+    .category-choice[aria-pressed="true"] { box-shadow: 1px 2px 0 var(--ink); transform: translate(1px, 1px) rotate(-.7deg); }
+    .category-choice:nth-child(1) { background: #ffe2ef; }
+    .category-choice:nth-child(2) { background: #e7f5ff; }
+    .category-choice:nth-child(3) { background: #eaf7e4; }
+    .category-choice:nth-child(4) { background: #ffe8d8; }
+    .category-choice:nth-child(5) { background: #eee7ff; }
+    .category-stamp { display: grid; width: 23px; height: 23px; place-items: center; border: 1.5px solid var(--ink); border-radius: 8px; background: rgba(255,255,255,.8); font-size: .61rem; font-weight: 1000; }
+    .category-name { font-size: .76rem; font-weight: 900; line-height: 1.15; }
+    .category-choice:hover, .category-choice[aria-pressed="true"]:hover { animation: categoryFlow .58s ease-in-out infinite alternate; transform-origin: center; }
+    .category-choice:nth-child(2):hover { animation-duration: .66s; }
+    .category-choice:nth-child(3):hover { animation-duration: .53s; }
+    .category-choice:nth-child(4):hover { animation-duration: .72s; }
+    .category-choice:nth-child(5):hover { animation-duration: .61s; }
+    @keyframes categoryFlow {
+      0% { transform: translate(-4px, 2px) rotate(-4deg) scale(1.02); border-radius: 23px 16px 25px 15px; }
+      52% { transform: translate(5px, -8px) rotate(4deg) scale(1.08); border-radius: 15px 26px 14px 25px; }
+      100% { transform: translate(-1px, -3px) rotate(-2deg) scale(1.04); border-radius: 20px 17px 24px 18px; }
+    }
+    .subject-field input { border-color: #d58abb; border-radius: 16px; background: linear-gradient(100deg, #fff1f8, #f2fbff); box-shadow: 3px 3px 0 #ffc4e1; font-family: "Herculanum", "Papyrus", fantasy; font-size: .96rem; font-weight: 750; }
+    .subject-field input:focus { border-color: var(--ink); box-shadow: 4px 4px 0 #ff8db5; }
+    .clock-field { position: relative; }
+    .clock-launch { display: flex; width: 100%; min-height: 52px; align-items: center; gap: 11px; padding: 6px 11px; border: 2px solid var(--ink); border-radius: 15px; background: #eefaff; color: var(--ink); text-align: left; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+    .clock-launch:hover { background: #d8f4ff; transform: translateY(-1px); }
+    .clock-face-icon { position: relative; display: inline-block; flex: 0 0 36px; width: 36px; height: 36px; border: 2px solid var(--ink); border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 3px #ffc4e1; }
+    .clock-face-icon::before, .clock-face-icon::after { position: absolute; left: 16px; top: 7px; width: 2px; border-radius: 2px; background: var(--ink); content: ""; transform-origin: bottom center; }
+    .clock-face-icon::before { height: 10px; }
+    .clock-face-icon::after { top: 15px; left: 16px; width: 9px; height: 2px; transform-origin: left center; }
+    .clock-launch-copy { display: grid; gap: 2px; }
+    .clock-launch-copy strong { font-size: .83rem; }
+    .clock-launch-copy small { color: var(--muted); font-size: .7rem; }
+    .clock-panel { position: absolute; z-index: 10; top: calc(100% + 12px); left: 0; width: min(310px, calc(100vw - 52px)); padding: 17px; border: 3px solid var(--ink); border-radius: 23px; background: #fff8fc; box-shadow: 7px 8px 0 var(--ink); }
+    .clock-panel[hidden] { display: none; }
+    .optional-label { color: var(--muted); font-size: .7rem; font-weight: 650; }
+    .clock-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .clock-panel-title { font-weight: 950; font-size: .88rem; }
+    .clock-readout { color: #d83f68; font-size: 1rem; font-weight: 1000; }
+    .clock-dial { position: relative; width: min(248px, 100%); aspect-ratio: 1; margin: 0 auto; border: 3px solid var(--ink); border-radius: 50%; background: radial-gradient(circle, #fff 0 42%, #e7f8ff 43% 100%); box-shadow: inset 0 0 0 7px #ffc4e1; }
+    .clock-dial::before { position: absolute; top: 50%; left: 50%; width: 7px; height: 7px; border: 2px solid var(--ink); border-radius: 50%; background: #ff5d8f; content: ""; transform: translate(-50%, -50%); }
+    .dial-number { position: absolute; display: grid; width: 35px; height: 35px; place-items: center; padding: 0; border: 2px solid transparent; border-radius: 50%; background: transparent; color: var(--ink); font-size: .82rem; font-weight: 900; cursor: pointer; transform: translate(-50%, -50%); }
+    .dial-number:hover, .dial-number:focus-visible { border-color: var(--ink); outline: none; background: var(--lime); }
+    .clock-hint { margin: 11px 0; color: var(--muted); text-align: center; font-size: .76rem; font-weight: 750; }
+    .clock-panel-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .clock-action { padding: 7px 10px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); font-size: .74rem; font-weight: 850; cursor: pointer; }
+    .clock-action:hover { background: var(--lime); }
+    .clock-periods { display: flex; gap: 6px; }
+    .clock-periods[hidden] { display: none; }
+    .clock-periods .clock-action { min-width: 43px; }
+    .clock-periods .selected { background: var(--lime); box-shadow: 2px 2px 0 var(--ink); }
+    .calendar-field { position: relative; }
+    .calendar-launch { display: flex; width: 100%; min-height: 52px; align-items: center; gap: 11px; padding: 6px 11px; border: 2px solid var(--ink); border-radius: 15px; background: #fff0f7; color: var(--ink); text-align: left; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+    .calendar-launch:hover { background: #ffe1ef; transform: translateY(-1px); }
+    .calendar-icon { display: grid; flex: 0 0 36px; width: 36px; height: 36px; place-items: center; border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: #df4e83; font-size: .75rem; font-weight: 1000; box-shadow: inset 0 6px 0 #ff9dbc; }
+    .calendar-launch-copy { display: grid; gap: 2px; }
+    .calendar-launch-copy strong { font-size: .83rem; }
+    .calendar-launch-copy small { color: var(--muted); font-size: .7rem; }
+    .calendar-panel { position: absolute; z-index: 11; top: calc(100% + 12px); left: 0; width: min(310px, calc(100vw - 52px)); padding: 17px; border: 3px solid var(--ink); border-radius: 23px; background: #f4fbff; box-shadow: 7px 8px 0 var(--ink); }
+    .calendar-panel[hidden] { display: none; }
+    .calendar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .calendar-month { flex: 1; color: var(--ink); text-align: center; font-size: .93rem; font-weight: 950; }
+    .calendar-nav { display: grid; width: 32px; height: 32px; place-items: center; padding: 0; border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); font-size: 1.1rem; font-weight: 950; cursor: pointer; }
+    .calendar-nav:hover { background: var(--lime); }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
+    .calendar-weekday { padding: 5px 0; color: var(--muted); font-size: .66rem; font-weight: 900; }
+    .calendar-day, .calendar-blank { display: grid; width: 32px; height: 32px; place-items: center; justify-self: center; }
+    .calendar-day { padding: 0; border: 2px solid transparent; border-radius: 50%; background: transparent; color: var(--ink); font-size: .76rem; font-weight: 850; cursor: pointer; }
+    .calendar-day:hover, .calendar-day:focus-visible { border-color: var(--ink); outline: none; background: var(--blue); }
+    .calendar-day.selected { border-color: var(--ink); background: var(--lime); box-shadow: 2px 2px 0 var(--ink); }
+    .calendar-day.today:not(.selected) { border-color: #ff74a6; background: #ffe1ef; }
+    .calendar-actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; }
+    label { display: block; margin: 0 0 9px 2px; color: #61584c; font-size: .82rem; font-weight: 850; }
+    input[type="text"], input[type="date"], input[type="time"], select {
+      width: 100%; min-width: 0; height: 52px; padding: 0 14px; border: 2px solid #d8cfbd;
+      border-radius: 14px; outline: none; background: #fffdf9; color: var(--ink); transition: border-color .18s, box-shadow .18s;
+    }
+    input:focus, select:focus { border-color: var(--ink); box-shadow: 3px 3px 0 var(--lime); }
+    input::placeholder { color: #aaa4b6; }
+    .add-button {
+      grid-column: span 2; justify-self: start; min-width: 180px; height: 52px; padding: 0 22px; border: 2px solid var(--ink); border-radius: 15px; background: var(--accent);
+      color: #fffefa; font-weight: 950; cursor: pointer; white-space: nowrap; box-shadow: 4px 5px 0 var(--ink); transition: transform .18s, box-shadow .18s;
+    }
+    .add-button:hover { background: var(--accent-dark); transform: translate(2px, 2px); box-shadow: 1px 2px 0 var(--ink); }
+    .add-button:focus-visible, .delete-button:focus-visible, .edit-button:focus-visible, .check-wrap:focus-within { outline: 3px solid #f3b39a; outline-offset: 3px; }
+    .form-error { min-height: 20px; margin: 9px 0 -9px; color: #b44e67; font-size: .82rem; }
+    .progress-section { padding: 29px 38px 30px; border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); background: var(--lavender); }
+    .progress-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .progress-title { font-size: .87rem; font-weight: 800; }
+    .big-noise { padding: 8px 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--blue); color: var(--ink); font-size: .76rem; font-weight: 950; letter-spacing: .04em; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+    .big-noise:hover { transform: rotate(-2deg) scale(1.04); background: #9ce7ff; }
+    .sound-note { display: block; margin-top: 7px; color: #766e61; font-size: .71rem; }
+    .progress-count { color: var(--muted); font-size: .82rem; }
+    .quote { min-height: 24px; margin: 0 0 18px; color: #51452c; font-size: .94rem; font-weight: 750; line-height: 1.5; }
+    .meme-break { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 16px; margin: 20px 0 19px; padding: 16px; border: 2px solid var(--ink); border-radius: 19px; background: #fff8fc; box-shadow: 4px 4px 0 var(--ink); }
+    .meme-kicker { grid-column: 1 / -1; color: #d83f68; font-size: .68rem; font-weight: 1000; letter-spacing: .13em; text-transform: uppercase; }
+    .meme-frame { display: flex; min-width: 0; min-height: 165px; align-items: center; justify-content: center; overflow: hidden; border: 2px solid var(--ink); border-radius: 15px; background: repeating-linear-gradient(135deg, #dff7ff 0 12px, #ffe3ef 12px 24px); }
+    .meme-image { display: block; width: 100%; max-height: 260px; object-fit: contain; }
+    .meme-image[hidden] { display: none; }
+    .meme-copy { min-width: 0; }
+    .meme-caption { margin: 0 0 7px; font-size: 1rem; font-weight: 950; line-height: 1.25; }
+    .meme-source { margin: 0; color: var(--muted); font-size: .72rem; line-height: 1.4; }
+    .meme-controls { display: flex; align-items: center; justify-content: flex-end; gap: 7px; }
+    .meme-nav { flex: 0 0 40px; width: 40px; height: 36px; padding: 0; border: 2px solid var(--ink); border-radius: 11px; background: var(--lime); color: var(--ink); font-size: 1.25rem; line-height: 1; font-weight: 1000; cursor: pointer; box-shadow: 2px 2px 0 var(--ink); }
+    .meme-nav:hover { background: var(--blue); transform: translateY(-1px); }
+    .meme-position { min-width: 44px; color: var(--muted); text-align: center; font-size: .73rem; font-weight: 900; }
+    .progress-track { height: 18px; overflow: hidden; border: 2px solid var(--ink); border-radius: 999px; background: #fffefa; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: repeating-linear-gradient(135deg, #ff4d8d 0 11px, #ad91ff 11px 22px); transition: width .3s ease; }
+    .music-section { margin: 27px 38px 0; padding: 24px; border: 2px solid var(--ink); border-radius: 23px; background: linear-gradient(140deg, #edfaff, #f8efff 55%, #fff0f6); box-shadow: 5px 5px 0 var(--ink); }
+    .music-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .music-heading h2 { margin: 0; font-size: 1.1rem; }
+    .music-heading p { margin: 6px 0 0; color: var(--muted); font-size: .78rem; line-height: 1.45; }
+    .music-tag { flex: 0 0 auto; padding: 7px 10px; border: 2px solid var(--ink); border-radius: 999px; background: var(--blue); font-size: .65rem; font-weight: 950; text-transform: uppercase; }
+    .music-genres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .music-genre { min-height: 45px; padding: 8px 10px; border: 2px solid var(--ink); border-radius: 14px; background: #fff; color: var(--ink); font-size: .78rem; font-weight: 900; cursor: pointer; box-shadow: 2px 2px 0 var(--ink); transition: transform .16s, box-shadow .16s; }
+    .music-genre:nth-child(1) { background: #dff4ff; }
+    .music-genre:nth-child(2) { background: #ffe0ef; }
+    .music-genre:nth-child(3) { background: #e4f4d8; }
+    .music-genre:nth-child(4) { background: #ffe3d4; }
+    .music-genre:nth-child(5) { background: #eee7ff; }
+    .music-genre:nth-child(6) { background: #d9f4ee; }
+    .music-genre[aria-pressed="true"] { outline: 3px solid #ff5d8f; outline-offset: 2px; transform: translateY(-2px) rotate(-1deg); box-shadow: 1px 1px 0 var(--ink); }
+    .music-genre:hover { transform: translateY(-2px) rotate(1deg); }
+    .music-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 15px; }
+    .music-play, .music-stop { min-height: 43px; padding: 9px 15px; border: 2px solid var(--ink); border-radius: 13px; font-weight: 950; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+    .music-play { background: var(--lime); color: var(--ink); }
+    .music-stop { background: var(--pink); color: var(--ink); }
+    .music-play:hover, .music-stop:hover { transform: translateY(-1px); }
+    .music-status { flex: 1 1 100%; min-height: 1.2em; color: #564c60; font-size: .76rem; font-weight: 750; }
+    .game-column { position: sticky; top: 20px; display: grid; gap: 16px; }
+    .game-card { overflow: hidden; padding: 20px; border: 3px solid var(--ink); border-radius: 27px; background: #fffefa; box-shadow: 8px 9px 0 var(--ink); }
+    .game-kicker { margin: 0 0 7px; color: #d83f68; font-size: .67rem; font-weight: 1000; letter-spacing: .14em; text-transform: uppercase; }
+    .game-card h2 { margin: 0; font-size: 1.38rem; letter-spacing: -.04em; }
+    .game-intro { margin: 7px 0 15px; color: var(--muted); font-size: .78rem; line-height: 1.45; }
+    .game-score-row { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .game-score { padding: 6px 9px; border: 1.5px solid var(--ink); border-radius: 10px; background: #f3efff; font-size: .69rem; font-weight: 900; }
+    .game-score strong { margin-left: 4px; }
+    .game-canvas { display: block; width: 100%; aspect-ratio: 8 / 11; border: 2px solid var(--ink); border-radius: 17px; background: #a5eaff; touch-action: manipulation; cursor: pointer; }
+    .game-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
+    .game-button { min-height: 42px; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 13px; color: var(--ink); font-weight: 950; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+    .game-button.start { background: var(--lime); }
+    .game-button.flap { background: var(--pink); }
+    .game-button:disabled { opacity: .48; cursor: not-allowed; box-shadow: none; }
+    .game-status { min-height: 2.4em; margin: 10px 0 0; color: #62596a; font-size: .73rem; font-weight: 750; line-height: 1.45; }
+    .game-side-note { padding: 17px 19px; border: 2px dashed #d58abb; border-radius: 19px; background: #fff0f7; color: #63556a; font-size: .8rem; font-weight: 700; line-height: 1.5; }
+    .fun-section.is-minimized .fun-content, .fun-section.is-minimized .game-side-note { display: none !important; }
+    .fun-section.is-minimized .fun-content { display: none !important; }
+    .fun-section.is-hidden { display: none !important; }
+    .settings-dialog { width: min(560px, calc(100vw - 28px)); max-width: none; max-height: min(84vh, 760px); overflow: auto; padding: 0; border: 3px solid var(--ink); border-radius: 25px; background: #fffefa; color: var(--ink); box-shadow: 9px 10px 0 var(--ink); }
+    .settings-dialog::backdrop { background: rgba(35, 29, 47, .48); backdrop-filter: blur(4px); }
+    .settings-inner { padding: 24px; }
+    .settings-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 17px; }
+    .settings-header h2 { margin: 0; font-size: 1.35rem; }
+    .settings-header p { margin: 6px 0 0; color: var(--muted); font-size: .78rem; line-height: 1.45; }
+    .settings-close { flex: 0 0 38px; width: 38px; height: 38px; border: 2px solid var(--ink); border-radius: 12px; background: var(--pink); font-weight: 1000; cursor: pointer; }
+    .settings-master-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 10px 0; padding: 14px; border: 2px solid var(--ink); border-radius: 16px; background: #eefaff; }
+    .settings-master-row strong { display: block; font-size: .84rem; }
+    .settings-master-row small { display: block; margin-top: 4px; color: var(--muted); font-size: .71rem; line-height: 1.4; }
+    .settings-switch { width: 20px; height: 20px; flex: 0 0 20px; accent-color: #e94f83; }
+    .settings-section-title { margin: 20px 0 9px; font-size: .77rem; font-weight: 1000; letter-spacing: .09em; text-transform: uppercase; }
+    .settings-list { display: grid; gap: 8px; }
+    .settings-row { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: 11px; padding: 11px 12px; border: 1.5px solid #e8ddeb; border-radius: 14px; background: #fff8fc; }
+    .settings-row strong { display: block; font-size: .79rem; }
+    .settings-row small { display: block; margin-top: 3px; color: var(--muted); font-size: .68rem; }
+    .settings-row label { display: flex; align-items: center; gap: 5px; margin: 0; color: #5f5663; font-size: .67rem; white-space: nowrap; }
+    .settings-row input { width: 16px; height: 16px; margin: 0; accent-color: #e94f83; }
+    .settings-footer { margin: 15px 0 0; color: var(--muted); font-size: .7rem; line-height: 1.45; }
+    .quote-block { margin: 0 0 18px; padding: 12px 14px; border: 2px dashed #d58abb; border-radius: 16px; background: #fff8fc; }
+    .quote-block-title { margin: 0 0 6px; color: #d83f68; font-size: .64rem; font-weight: 1000; letter-spacing: .12em; text-transform: uppercase; }
+    .quote { min-height: 24px; margin: 0; color: #51452c; font-size: .94rem; font-weight: 750; line-height: 1.5; }
+    .noise-widget { display: inline-block; margin-bottom: 14px; padding: 10px 12px; border: 1.5px dashed #d58abb; border-radius: 15px; background: rgba(255,255,255,.7); }
+    .noise-widget-title { margin: 0 0 7px; color: #766e61; font-size: .65rem; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; }
+    .task-section { padding: 32px 38px 38px; }
+    .certificate-section { margin: 0 38px 36px; padding: 25px; border: 2px solid var(--ink); border-radius: 23px; background: linear-gradient(140deg, #f1fbff, #fff1f8 58%, #eef8dc); box-shadow: 5px 5px 0 var(--ink); }
+    .certificate-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+    .certificate-head h2 { margin: 0; font-size: 1.12rem; }
+    .certificate-head p { margin: 6px 0 0; color: var(--muted); font-size: .79rem; line-height: 1.45; }
+    .streak-badge { flex: 0 0 auto; padding: 8px 11px; border: 2px solid var(--ink); border-radius: 14px; background: var(--lime); font-size: .77rem; font-weight: 950; box-shadow: 2px 2px 0 var(--ink); }
+    .streak-label { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 8px; font-size: .76rem; font-weight: 850; }
+    .streak-track { height: 13px; overflow: hidden; border: 2px solid var(--ink); border-radius: 999px; background: #fff; }
+    .streak-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #77d8ff, #ff81b0, #b9f45a); transition: width .3s; }
+    .certificate-empty { margin: 17px 0 0; padding: 13px 15px; border: 2px dashed #d58abb; border-radius: 15px; background: rgba(255,255,255,.72); color: #716476; font-size: .79rem; line-height: 1.45; }
+    .certificate-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 13px; margin-top: 16px; }
+    .certificate-card { padding: 10px; border: 2px solid var(--ink); border-radius: 17px; background: rgba(255,255,255,.7); box-shadow: 3px 3px 0 rgba(41,37,31,.18); }
+    .certificate-preview { min-height: 184px; display: grid; align-content: center; justify-items: center; padding: 15px; border: 2px dashed var(--cert-ink); border-radius: 12px; background: var(--cert-bg); color: var(--cert-ink); text-align: center; }
+    .certificate-preview[data-theme="peach"] { --cert-bg: #ffe3d4; --cert-ink: #623c35; }
+    .certificate-preview[data-theme="ocean"] { --cert-bg: #dff4ff; --cert-ink: #244964; }
+    .certificate-preview[data-theme="mint"] { --cert-bg: #e4f4d8; --cert-ink: #38543a; }
+    .certificate-preview[data-theme="berry"] { --cert-bg: #ffe0ef; --cert-ink: #703a5b; }
+    .certificate-preview[data-theme="night"] { --cert-bg: #302c48; --cert-ink: #fff0c7; }
+    .certificate-ribbon { font-size: .6rem; font-weight: 1000; letter-spacing: .15em; text-transform: uppercase; }
+    .certificate-preview h3 { margin: 9px 0 5px; font-size: 1.12rem; line-height: 1.1; }
+    .certificate-preview p { margin: 4px 0; font-size: .72rem; }
+    .certificate-recipient { max-width: 100%; overflow-wrap: anywhere; font-size: .93rem; font-weight: 950; }
+    .certificate-edit { margin-top: 10px; padding: 7px 11px; border: 2px solid var(--ink); border-radius: 10px; background: var(--blue); color: var(--ink); font-size: .74rem; font-weight: 900; cursor: pointer; }
+    .certificate-editor { margin-top: 17px; padding: 16px; border: 2px solid var(--ink); border-radius: 16px; background: #fff; }
+    .certificate-editor[hidden] { display: none; }
+    .certificate-editor h3 { margin: 0 0 12px; font-size: .98rem; }
+    .certificate-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .certificate-fields label { margin: 0; }
+    .certificate-fields input { margin-top: 6px; }
+    .theme-label { margin: 15px 0 8px; font-size: .75rem; font-weight: 900; }
+    .theme-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+    .theme-choice { padding: 7px 10px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font-size: .71rem; font-weight: 850; cursor: pointer; }
+    .theme-choice[data-theme="peach"] { background: #ffe3d4; }
+    .theme-choice[data-theme="ocean"] { background: #dff4ff; }
+    .theme-choice[data-theme="mint"] { background: #e4f4d8; }
+    .theme-choice[data-theme="berry"] { background: #ffe0ef; }
+    .theme-choice[data-theme="night"] { background: #302c48; color: #fff0c7; }
+    .theme-choice[aria-pressed="true"] { outline: 3px solid #ff5d8f; outline-offset: 2px; }
+    .certificate-editor-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 15px; }
+    .tasks-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 21px; }
+    .tasks-heading h2 { margin: 0; font-size: 1.03rem; }
+    .task-count { display: inline-grid; min-width: 27px; height: 27px; place-items: center; padding: 0 8px; border-radius: 99px; background: var(--lavender); color: #a2653d; font-size: .77rem; font-weight: 800; }
+    .task-list { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+    .task-item { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 19px; border: 2px solid var(--ink); border-radius: 18px 22px 17px 20px; background: #fffefa; box-shadow: 4px 4px 0 #e8ddc9; animation: arrive .22s ease-out; }
+    .task-item:nth-child(4n + 1) { background: #ffe2ef; transform: rotate(-.35deg); }
+    .task-item:nth-child(4n + 2) { background: #eaf7e4; transform: rotate(.25deg); }
+    .task-item:nth-child(4n + 3) { background: #e7f5ff; transform: rotate(-.2deg); }
+    .task-item:nth-child(4n) { background: #ffede5; transform: rotate(.35deg); }
+    @keyframes arrive { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .check-wrap { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; }
+    .check-wrap input { width: 18px; height: 18px; margin: 0; accent-color: var(--green); cursor: pointer; }
+    .task-copy { min-width: 0; }
+    .subject { overflow-wrap: anywhere; font-size: .94rem; font-weight: 800; }
+    .exam-date { margin-top: 5px; color: var(--muted); font-size: .78rem; }
+    .task-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .task-chip { padding: 4px 9px; border: 1px solid #d58abb; border-radius: 99px; background: #ffe2ef; color: #743b65; font-size: .71rem; font-weight: 850; }
+    .task-chip.time { border-color: #85b47c; background: #e1f4d9; color: #426b39; }
+    .task-actions { display: flex; gap: 9px; }
+    .edit-button, .delete-button { display: grid; width: 36px; height: 36px; place-items: center; border: 0; border-radius: 12px; cursor: pointer; font-size: 1rem; transition: background .18s, transform .18s; }
+    .edit-button { border: 2px solid var(--ink); background: var(--lime); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+    .edit-button:hover { transform: scale(1.06); background: #dcebd4; }
+    .task-item.completed { background: #fcfdfc; }
+    .task-item.completed .subject { color: #9c98a5; text-decoration: line-through; }
+    .task-item.completed .exam-date { color: #aaa7b0; }
+    .delete-button { border: 2px solid var(--ink); background: var(--pink); color: #8e3424; box-shadow: 2px 2px 0 var(--ink); }
+    .delete-button:hover { transform: scale(1.06); background: #ffe2e9; }
+    .empty-state { padding: 30px 18px 25px; border: 2px dashed #d58abb; border-radius: 20px; background: #fff0f7; color: var(--muted); text-align: center; }
+    .empty-state .empty-icon { display: block; margin-bottom: 8px; font-size: 1.8rem; }
+    .empty-state p { margin: 0; font-size: .89rem; line-height: 1.5; }
+    .footer-note { margin: 25px 0 0; color: #817563; text-align: center; font-size: .83rem; font-weight: 700; }
+    @media (max-width: 560px) {
+      body { padding: 32px 14px 42px; }
+      .brand { margin-bottom: 30px; }
+      .form-section, .task-section { padding-right: 21px; padding-left: 21px; }
+      .progress-section { padding-right: 21px; padding-left: 21px; }
+      .certificate-section { margin: 0 20px 26px; padding: 17px; }
+      .music-section { margin: 22px 20px 0; padding: 17px; }
+      .certificate-fields { grid-template-columns: 1fr; }
+      .certificate-editor-actions .add-button { grid-column: auto; justify-self: auto; min-width: 0; }
+      .form-grid { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+      .subject-field, .category-field { grid-column: 1 / -1; }
+      .category-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+      .category-choice { min-height: 68px; padding: 8px 10px; }
+      .music-heading { flex-direction: column; }
+      .music-genres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .add-button { grid-column: 1 / -1; justify-self: stretch; }
+      .task-item { gap: 11px; padding: 15px 12px; }
+      .meme-break { grid-template-columns: 1fr; padding: 12px; }
+      .meme-kicker { grid-column: auto; }
+      .meme-frame { min-height: 150px; }
+      .meme-controls { justify-content: space-between; }
+    }
+    @media (max-width: 980px) {
+      .dashboard-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      .game-column { position: static; grid-template-columns: minmax(0, 1fr) minmax(180px, .7fr); align-items: stretch; }
+      .game-side-note { align-self: end; }
+    }
+    @media (max-width: 560px) { .game-column { grid-template-columns: 1fr; } .game-canvas { max-width: 320px; margin-inline: auto; } }
+    @media (max-width: 360px) { .form-grid { grid-template-columns: 1fr; } .subject-field, .category-field, .add-button { grid-column: auto; } .add-button { justify-self: stretch; } .progress-top { align-items: flex-start; flex-direction: column; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <button id="settings-open" class="settings-open" type="button" aria-label="Open settings" aria-haspopup="dialog" aria-controls="settings-dialog"><span></span><span></span><span></span></button>
+      <div class="brand-mark" aria-hidden="true">B!</div>
+      <p class="eyebrow">The main character study club</p>
+      <h1>Brainy Bunch</h1>
+      <p class="tagline">POV: you opened the planner. Character development starts now.</p>
+    </header>
+
+    <div class="dashboard-grid">
+    <section class="card" aria-label="Study planner">
+      <div class="form-section">
+        <h2 class="section-heading"><span aria-hidden="true">//</span> Add to the plot</h2>
+        <form id="task-form" novalidate>
+          <div class="form-grid">
+            <div class="subject-field">
+              <label for="subject">What’s the mission?</label>
+              <input id="subject" name="subject" type="text" maxlength="100" placeholder="e.g. defeat the biology notes" autocomplete="off" required>
+            </div>
+            <div class="category-field">
+              <label id="category-label">What’s it for?</label>
+              <input id="category" name="category" type="hidden" value="Exams">
+              <div id="category-picker" class="category-picker" role="group" aria-labelledby="category-label">
+                <button class="category-choice" type="button" data-category="Exams" aria-pressed="true"><span class="category-stamp">01</span><span class="category-name">Exams</span></button>
+                <button class="category-choice" type="button" data-category="Assignments" aria-pressed="false"><span class="category-stamp">02</span><span class="category-name">Assignments</span></button>
+                <button class="category-choice" type="button" data-category="Classes" aria-pressed="false"><span class="category-stamp">03</span><span class="category-name">Classes</span></button>
+                <button class="category-choice" type="button" data-category="College hours" aria-pressed="false"><span class="category-stamp">04</span><span class="category-name">College hours</span></button>
+                <button class="category-choice" type="button" data-category="custom" aria-pressed="false"><span class="category-stamp">+</span><span class="category-name">Your own</span></button>
+              </div>
+            </div>
+            <div id="custom-category-wrap" hidden>
+              <label for="custom-category">Name your category</label>
+              <input id="custom-category" name="customCategory" type="text" maxlength="40" placeholder="e.g. Club meeting">
+            </div>
+            <div>
+              <label for="calendar-launch">Date</label>
+              <div class="calendar-field">
+                <input id="exam-date" name="examDate" type="hidden" required>
+                <button id="calendar-launch" class="calendar-launch" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="calendar-panel">
+                  <span class="calendar-icon" aria-hidden="true">DATE</span>
+                  <span class="calendar-launch-copy"><strong id="date-value">Pick a date</strong><small>Tap to open calendar</small></span>
+                </button>
+                <div id="calendar-panel" class="calendar-panel" role="dialog" aria-label="Choose a task date" hidden>
+                  <div class="calendar-head">
+                    <button id="calendar-prev" class="calendar-nav" type="button" aria-label="Previous month">‹</button>
+                    <span id="calendar-month" class="calendar-month"></span>
+                    <button id="calendar-next" class="calendar-nav" type="button" aria-label="Next month">›</button>
+                  </div>
+                  <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="Calendar"></div>
+                  <div class="calendar-actions">
+                    <button id="calendar-clear" class="clock-action" type="button">Clear date</button>
+                    <button id="calendar-today" class="clock-action" type="button">Jump to today</button>
+                    <button id="calendar-close" class="clock-action" type="button">Done</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label for="clock-launch">Clock time <span class="optional-label">(optional)</span></label>
+              <div class="clock-field">
+                <input id="task-time" name="taskTime" type="hidden">
+                <button id="clock-launch" class="clock-launch" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="clock-panel">
+                  <span class="clock-face-icon" aria-hidden="true"></span>
+                  <span class="clock-launch-copy"><strong id="clock-value">Pick a time</strong><small>Tap to set the clock</small></span>
+                </button>
+                <div id="clock-panel" class="clock-panel" role="dialog" aria-label="Choose a task time" hidden>
+                  <div class="clock-panel-head"><span id="clock-panel-title" class="clock-panel-title">Pick an hour</span><span id="clock-readout" class="clock-readout">—:—</span></div>
+                  <div id="clock-dial" class="clock-dial" role="group" aria-label="Clock choices"></div>
+                  <p id="clock-hint" class="clock-hint">Choose the hour</p>
+                  <div class="clock-panel-actions">
+                    <button id="clock-clear" class="clock-action" type="button">Clear time</button>
+                    <div id="clock-periods" class="clock-periods" hidden>
+                      <button class="clock-action" type="button" data-period="AM">AM</button>
+                      <button class="clock-action" type="button" data-period="PM">PM</button>
+                    </div>
+                    <button id="clock-close" class="clock-action" type="button">Done</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button id="submit-button" class="add-button" type="submit">＋ Add Task</button>
+          </div>
+          <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <section class="progress-section" aria-label="Study progress">
+        <div class="progress-top">
+          <span class="progress-title">Your academic comeback arc</span>
+          <span id="progress-label" class="progress-count">0% complete · 0 of 0 done</span>
+        </div>
+        <section class="quote-block fun-section" data-fun-id="quote" aria-label="Motivational quote"><p class="quote-block-title">Tiny pep talk</p><div class="fun-content"><p id="quote" class="quote" aria-live="polite">POV: you did one thing. The lore is expanding.</p></div></section>
+        <section class="meme-break fun-section" data-fun-id="memes" aria-label="Cat meme break">
+          <div class="fun-content meme-content">
+          <span class="meme-kicker">Meme break // emotional support internet cats</span>
+          <div class="fun-content meme-content">
+          <div class="meme-frame"><img id="meme-image" class="meme-image" src="" alt="" referrerpolicy="no-referrer"></div>
+          <div class="meme-copy">
+            <p id="meme-caption" class="meme-caption" aria-live="polite"></p>
+            <p id="meme-source" class="meme-source"></p>
+          </div>
+          <div class="meme-controls">
+            <button id="meme-prev" class="meme-nav" type="button" aria-label="Previous cat meme">‹</button>
+            <span id="meme-position" class="meme-position" aria-live="polite"></span>
+            <button id="meme-next" class="meme-nav" type="button" aria-label="Next cat meme">›</button>
+          </div>
+          </div>
+        </section>
+        <section class="noise-widget fun-section" data-fun-id="sound-effects" aria-label="Sound effects"><p class="noise-widget-title">Sound effects</p><div class="fun-content">
+        <button id="big-noise" class="big-noise" type="button" aria-label="Play the loud celebratory sound">MAKE A SCENE</button>
+        <span class="sound-note">Tiny clicks on buttons. Big noise only when you ask for it.</span></div></section>
+        <div id="progress-track" class="progress-track" role="progressbar" aria-label="Tasks completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </section>
+
+      <section class="music-section fun-section" data-fun-id="music" aria-labelledby="music-heading">
+        <div class="music-heading">
+          <div>
+            <h2 id="music-heading">The no-lyrics radio</h2>
+            <p>Pick a genre and get a fresh instrumental groove with its own sound and rhythm. No song picking, vocals, or lyrics.</p>
+          </div>
+          <span class="music-tag">All instrumental</span>
+        </div>
+        <div class="fun-content">
+        <div id="music-genres" class="music-genres" role="group" aria-label="Choose a music genre">
+          <button class="music-genre" type="button" data-genre="ambient" aria-pressed="true">Ambient</button>
+          <button class="music-genre" type="button" data-genre="lofi" aria-pressed="false">Lo-fi</button>
+          <button class="music-genre" type="button" data-genre="classical" aria-pressed="false">Classical</button>
+          <button class="music-genre" type="button" data-genre="jazz" aria-pressed="false">Jazz</button>
+          <button class="music-genre" type="button" data-genre="country" aria-pressed="false">Country</button>
+          <button class="music-genre" type="button" data-genre="synthwave" aria-pressed="false">Synthwave</button>
+        </div>
+        <div class="music-controls">
+          <button id="music-play" class="music-play" type="button">Play a random session</button>
+          <button id="music-stop" class="music-stop" type="button">Stop</button>
+          <span id="music-status" class="music-status" role="status" aria-live="polite">Choose a genre, then start your wordless session.</span>
+        </div>
+        </div>
+      </section>
+
+      <div class="task-section">
+        <div class="tasks-heading">
+          <h2>Today’s little legends</h2>
+          <span id="task-count" class="task-count" aria-label="0 tasks">0</span>
+        </div>
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+        <p class="footer-note">If found spiraling, return to task one. You’ve got this.</p>
+      </div>
+
+      <section class="certificate-section fun-section" data-fun-id="certificates" aria-labelledby="certificate-heading">
+        <div class="certificate-head">
+          <div>
+            <h2 id="certificate-heading">The Certified Legend Shelf</h2>
+            <p>Show up for seven days in a row and earn a fresh certificate. Every new week of streak adds another.</p>
+          </div>
+          <span id="streak-badge" class="streak-badge">0 day streak</span>
+        </div>
+        <div class="fun-content">
+        <p id="streak-label" class="streak-label"><span>Next certificate</span><span>7 days to go</span></p>
+        <div class="streak-track" role="progressbar" aria-label="Progress toward next certificate" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0">
+          <div id="streak-fill" class="streak-fill"></div>
+        </div>
+        <p id="certificate-notice" class="certificate-empty" aria-live="polite">Finish at least one task each day to start your streak. Seven consecutive days unlocks your first certificate.</p>
+        <div id="certificate-list" class="certificate-list"></div>
+        <div id="certificate-editor" class="certificate-editor" hidden>
+          <h3>Make this certificate yours</h3>
+          <div class="certificate-fields">
+            <label>Certificate title
+              <input id="certificate-title" type="text" maxlength="60" placeholder="Seven days of showing up">
+            </label>
+            <label>Made out to
+              <input id="certificate-recipient" type="text" maxlength="40" placeholder="Study Legend">
+            </label>
+            <label>Little message
+              <input id="certificate-message" type="text" maxlength="90" placeholder="For showing up, again and again.">
+            </label>
+          </div>
+          <p class="theme-label">Pick your certificate vibe</p>
+          <div id="certificate-themes" class="theme-choices" role="group" aria-label="Certificate themes">
+            <button class="theme-choice" type="button" data-theme="peach" aria-pressed="true">Peach pop</button>
+            <button class="theme-choice" type="button" data-theme="ocean" aria-pressed="false">Ocean day</button>
+            <button class="theme-choice" type="button" data-theme="mint" aria-pressed="false">Minty fresh</button>
+            <button class="theme-choice" type="button" data-theme="berry" aria-pressed="false">Berry sweet</button>
+            <button class="theme-choice" type="button" data-theme="night" aria-pressed="false">Midnight star</button>
+          </div>
+          <div class="certificate-editor-actions">
+            <button id="certificate-cancel" class="clock-action" type="button">Cancel</button>
+            <button id="certificate-save" class="add-button" type="button">Save my certificate</button>
+          </div>
+        </div>
+        </div>
+      </section>
+    </section>
+    <aside class="game-column fun-section" data-fun-id="study-flap" aria-label="Study break game">
+      <section class="game-card" aria-labelledby="game-heading">
+        <p class="game-kicker">Brain break // mini game</p>
+        <h2 id="game-heading">Study Flap</h2>
+        <div class="fun-content">
+        <p class="game-intro">Tap, click, or press Space to flap through the pipes. One tiny bird. Huge academic side quest.</p>
+        <div class="game-score-row">
+          <span class="game-score">SCORE <strong id="game-score">0</strong></span>
+          <span class="game-score">BEST <strong id="game-best">0</strong></span>
+        </div>
+        <canvas id="study-game" class="game-canvas" width="320" height="440" tabindex="0" role="img" aria-label="Study Flap game. Press Start, then tap or press Space to flap. Avoid the pipes."></canvas>
+        <div class="game-controls">
+          <button id="game-start" class="game-button start" type="button">Start game</button>
+          <button id="game-flap" class="game-button flap" type="button" disabled>Flap!</button>
+        </div>
+        <p id="game-status" class="game-status" role="status" aria-live="polite">Ready when you are. The pipes are not emotionally prepared.</p>
+        </div>
+      </section>
+      <div class="game-side-note fun-content">Pro gamer strategy: tiny taps, not panic mashing. Your lecture notes will still be here after the bird makes it.</div>
+    </aside>
+    </div>
+    <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+      <div class="settings-inner">
+        <div class="settings-header">
+          <div><h2 id="settings-title">Your study space</h2><p>Make the page feel like yours. Hide a section for now, or tuck it away until you want it back.</p></div>
+          <button id="settings-close" class="settings-close" type="button" aria-label="Close settings">×</button>
+        </div>
+        <label class="settings-master-row"><span><strong>Distraction-free mode</strong><small>Temporarily hides every fun extra. Open settings any time to bring them back.</small></span><input id="distraction-free" class="settings-switch" type="checkbox"></label>
+        <label class="settings-master-row"><span><strong>Button sounds</strong><small>Toggle the little click sound for buttons.</small></span><input id="button-sounds" class="settings-switch" type="checkbox" checked></label>
+        <h3 class="settings-section-title">Choose what’s on your page</h3>
+        <div id="settings-list" class="settings-list"></div>
+        <p class="settings-footer">Your choices are saved on this device. “Hide” removes a section from the page; “Minimize” leaves its heading in place so you can reopen it later.</p>
+      </div>
+    </dialog>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+      const STORAGE_KEY = "study-sprout-tasks-v1";
+      const ACTIVITY_KEY = "study-sprout-activity-v1";
+      const CERTIFICATE_KEY = "study-sprout-certificates-v1";
+      const form = document.getElementById("task-form");
+      const subjectInput = document.getElementById("subject");
+      const dateInput = document.getElementById("exam-date");
+      const timeInput = document.getElementById("task-time");
+      const calendarLaunch = document.getElementById("calendar-launch");
+      const calendarPanel = document.getElementById("calendar-panel");
+      const calendarMonth = document.getElementById("calendar-month");
+      const calendarGrid = document.getElementById("calendar-grid");
+      const dateValue = document.getElementById("date-value");
+      const clockLaunch = document.getElementById("clock-launch");
+      const clockPanel = document.getElementById("clock-panel");
+      const clockDial = document.getElementById("clock-dial");
+      const clockValue = document.getElementById("clock-value");
+      const clockReadout = document.getElementById("clock-readout");
+      const clockPanelTitle = document.getElementById("clock-panel-title");
+      const clockHint = document.getElementById("clock-hint");
+      const clockPeriods = document.getElementById("clock-periods");
+      const categoryInput = document.getElementById("category");
+      const categoryPicker = document.getElementById("category-picker");
+      const customCategoryWrap = document.getElementById("custom-category-wrap");
+      const customCategoryInput = document.getElementById("custom-category");
+      const submitButton = document.getElementById("submit-button");
+      const errorMessage = document.getElementById("form-error");
+      const taskList = document.getElementById("task-list");
+      const taskCount = document.getElementById("task-count");
+      const progressLabel = document.getElementById("progress-label");
+      const progressTrack = document.getElementById("progress-track");
+      const progressFill = document.getElementById("progress-fill");
+      const quoteElement = document.getElementById("quote");
+      const memeImage = document.getElementById("meme-image");
+      const memeCaption = document.getElementById("meme-caption");
+      const memeSource = document.getElementById("meme-source");
+      const memePosition = document.getElementById("meme-position");
+      const streakBadge = document.getElementById("streak-badge");
+      const streakLabel = document.getElementById("streak-label");
+      const streakTrack = document.querySelector(".streak-track");
+      const streakFill = document.getElementById("streak-fill");
+      const certificateNotice = document.getElementById("certificate-notice");
+      const certificateList = document.getElementById("certificate-list");
+      const certificateEditor = document.getElementById("certificate-editor");
+      const certificateTitleInput = document.getElementById("certificate-title");
+      const certificateRecipientInput = document.getElementById("certificate-recipient");
+      const certificateMessageInput = document.getElementById("certificate-message");
+      const certificateThemes = document.getElementById("certificate-themes");
+      const musicGenres = document.getElementById("music-genres");
+      const musicStatus = document.getElementById("music-status");
+      const gameCanvas = document.getElementById("study-game");
+      const gameContext = gameCanvas.getContext("2d");
+      const gameScoreElement = document.getElementById("game-score");
+      const gameBestElement = document.getElementById("game-best");
+      const gameStartButton = document.getElementById("game-start");
+      const gameFlapButton = document.getElementById("game-flap");
+      const gameStatus = document.getElementById("game-status");
+      const settingsDialog = document.getElementById("settings-dialog");
+      const settingsList = document.getElementById("settings-list");
+      const distractionToggle = document.getElementById("distraction-free");
+      const buttonSoundsToggle = document.getElementById("button-sounds");
+      const FUN_SECTIONS = [
+        { id: "quote", title: "Motivational quote", detail: "Rotating tiny pep talks" },
+        { id: "memes", title: "Cat meme break", detail: "Your emotional support internet cats" },
+        { id: "sound-effects", title: "Sound effects", detail: "The click sounds and big noise button" },
+        { id: "music", title: "No-lyrics radio", detail: "Random instrumental study sessions" },
+        { id: "certificates", title: "Certificate shelf", detail: "Streak rewards and editable themes" },
+        { id: "study-flap", title: "Study Flap game", detail: "A tiny bird-shaped side quest" }
+      ];
+      const UI_SETTINGS_KEY = "brainy-bunch-ui-settings-v1";
+      function loadUiSettings() {
+        const defaults = { hidden: [], minimized: [], distractionFree: false, buttonSounds: true };
+        try {
+          const saved = JSON.parse(localStorage.getItem(UI_SETTINGS_KEY) || "{}");
+          return {
+            hidden: Array.isArray(saved.hidden) ? saved.hidden.filter(id => FUN_SECTIONS.some(section => section.id === id)) : [],
+            minimized: Array.isArray(saved.minimized) ? saved.minimized.filter(id => FUN_SECTIONS.some(section => section.id === id)) : [],
+            distractionFree: Boolean(saved.distractionFree),
+            buttonSounds: saved.buttonSounds !== false
+          };
+        } catch { return defaults; }
+      }
+      let uiSettings = loadUiSettings();
+      function saveUiSettings() {
+        try { localStorage.setItem(UI_SETTINGS_KEY, JSON.stringify(uiSettings)); } catch {}
+      }
+      function applyUiSettings() {
+        FUN_SECTIONS.forEach(section => {
+          const element = document.querySelector(`[data-fun-id="${section.id}"]`);
+          if (!element) return;
+          element.classList.toggle("is-hidden", uiSettings.hidden.includes(section.id) || uiSettings.distractionFree);
+          element.classList.toggle("is-minimized", uiSettings.minimized.includes(section.id) && !uiSettings.hidden.includes(section.id) && !uiSettings.distractionFree);
+        });
+        distractionToggle.checked = uiSettings.distractionFree;
+        buttonSoundsToggle.checked = uiSettings.buttonSounds;
+      }
+      function renderSettingsList() {
+        settingsList.replaceChildren();
+        FUN_SECTIONS.forEach(section => {
+          const row = document.createElement("div");
+          row.className = "settings-row";
+          const description = document.createElement("span");
+          description.innerHTML = `<strong>${section.title}</strong><small>${section.detail}</small>`;
+          const showLabel = document.createElement("label");
+          showLabel.append("Show");
+          const showInput = document.createElement("input");
+          showInput.type = "checkbox";
+          showInput.checked = !uiSettings.hidden.includes(section.id);
+          showInput.setAttribute("aria-label", `Show ${section.title}`);
+          showLabel.append(showInput);
+          const minimizeLabel = document.createElement("label");
+          minimizeLabel.append("Minimize");
+          const minimizeInput = document.createElement("input");
+          minimizeInput.type = "checkbox";
+          minimizeInput.checked = uiSettings.minimized.includes(section.id);
+          minimizeInput.setAttribute("aria-label", `Minimize ${section.title}`);
+          minimizeLabel.append(minimizeInput);
+          showInput.addEventListener("change", () => {
+            uiSettings.hidden = showInput.checked ? uiSettings.hidden.filter(id => id !== section.id) : [...new Set([...uiSettings.hidden, section.id])];
+            if (!showInput.checked) uiSettings.minimized = uiSettings.minimized.filter(id => id !== section.id);
+            minimizeInput.checked = uiSettings.minimized.includes(section.id);
+            saveUiSettings(); applyUiSettings();
+          });
+          minimizeInput.addEventListener("change", () => {
+            uiSettings.minimized = minimizeInput.checked ? [...new Set([...uiSettings.minimized, section.id])] : uiSettings.minimized.filter(id => id !== section.id);
+            if (minimizeInput.checked) {
+              uiSettings.hidden = uiSettings.hidden.filter(id => id !== section.id);
+              showInput.checked = true;
+            }
+            saveUiSettings(); applyUiSettings();
+          });
+          row.append(description, showLabel, minimizeLabel);
+          settingsList.append(row);
+        });
+      }
+      renderSettingsList();
+      applyUiSettings();
+      document.getElementById("settings-open").addEventListener("click", () => settingsDialog.showModal());
+      document.getElementById("settings-close").addEventListener("click", () => settingsDialog.close());
+      settingsDialog.addEventListener("click", event => { if (event.target === settingsDialog) settingsDialog.close(); });
+      distractionToggle.addEventListener("change", () => {
+        uiSettings.distractionFree = distractionToggle.checked;
+        saveUiSettings(); applyUiSettings();
+      });
+      buttonSoundsToggle.addEventListener("change", () => {
+        uiSettings.buttonSounds = buttonSoundsToggle.checked;
+        saveUiSettings();
+      });
+      const musicProfiles = {
+        ambient: { label: "Ambient", bpm: 58, instrument: "ambient", scale: [0, 2, 4, 7, 9, 12, 14, 16, 19], chord: [0, 5, 7], motif: [0, 4, 7, 4, 2, 4, 9, 4], cutoff: 1300, noteLength: 3, padLength: 6, volume: .14, padVolume: .07 },
+        lofi: { label: "Lo-fi", bpm: 76, instrument: "keys", scale: [0, 3, 5, 7, 10, 12, 15, 17, 19], chord: [0, 3, 7, 10], motif: [0, 7, 3, 10, 7, 3, 5, 3], cutoff: 1150, noteLength: .65, padLength: 1.9, volume: .18, padVolume: .06, drums: "lofi" },
+        classical: { label: "Classical", bpm: 88, instrument: "piano", scale: [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19], chord: [0, 4, 7], motif: [0, 4, 7, 11, 9, 7, 4, 2], cutoff: 3200, noteLength: .85, padLength: 1.4, volume: .19, padVolume: .055 },
+        jazz: { label: "Jazz", bpm: 94, instrument: "rhodes", scale: [0, 2, 3, 4, 7, 9, 10, 12, 14, 15, 16, 19], chord: [0, 4, 7, 10], motif: [0, 3, 7, 10, 9, 7, 3, 2], cutoff: 2100, noteLength: .72, padLength: 1.8, volume: .17, padVolume: .055, drums: "brush" },
+        country: { label: "Country", bpm: 98, instrument: "guitar", scale: [0, 2, 4, 7, 9, 12, 14, 16, 19, 21], chord: [0, 4, 7], motif: [0, 4, 7, 4, 0, 2, 4, 7], cutoff: 3000, noteLength: .34, padLength: .72, volume: .17, padVolume: .045, drums: "country" },
+        synthwave: { label: "Synthwave", bpm: 108, instrument: "synth", scale: [0, 2, 3, 5, 7, 10, 12, 14, 15, 17, 19], chord: [0, 3, 7, 10], motif: [0, 7, 10, 7, 3, 10, 7, 3], cutoff: 1650, noteLength: .48, padLength: 1.8, volume: .14, padVolume: .05, drums: "electronic" }
+      };
+      let selectedMusicGenre = "ambient";
+      let musicMaster = null;
+      let musicTimer = null;
+      let musicActive = false;
+      let musicStep = 0;
+      let musicNextTime = 0;
+      let musicRoot = 60;
+      let musicProgression = [0, 5, 3, 4];
+      let gameRunning = false;
+      let gameBird = { x: 77, y: 205, velocity: 0, radius: 13 };
+      let gamePipes = [];
+      let gameFrames = 0;
+      let gameScore = 0;
+      let gameBest = 0;
+      let gameAnimationFrame = null;
+      const gameGroundHeight = 32;
+      const gamePipeWidth = 54;
+      const gameGap = 139;
+      try { gameBest = Number(localStorage.getItem("study-flap-best-v1")) || 0; } catch {}
+      gameBestElement.textContent = String(gameBest);
+      const quotes = [
+        "POV: you did one thing. The lore is expanding.",
+        "Your future self just sent a thank-you text. Probably.",
+        "This task has been added to the cinematic universe.",
+        "Main character energy, side quest checklist.",
+        "Hydrate. Stretch. Be mysteriously competent.",
+        "Plot twist: starting was the hard part.",
+        "The syllabus said what it said. You said bet.",
+        "One task down. The academic comeback has a trailer."
+      ];
+      const memes = [
+        { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREW87PVnQbsOyLplLp620saD4pNpT-EFuioCX1hVfwzq12EziMiQ_rr1yakCvv1cprxYfv0A&s", alt: "Cat meme reference one", caption: "Me opening the planner like I have not seen this syllabus before." },
+        { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeNUg0tbGwcs3VrHiGraZEU010JKId9Q3cjfBKIYL7VZ9UL2cp43c-kXTrCwaIG57Z8mU&s", alt: "Cat meme reference two", caption: "The group project has entered the chat." },
+        { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjK_YGjliRYskZJ7aLD0pvTRdo9XfPjLrWQ-cCBkGO0llE8Md7LWP3QA&s", alt: "Cat meme reference three", caption: "Me saying ‘quick study break’ and returning in a new season." },
+        { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQNOY1m47mEJLwK_dsXAoxuApxuffpto-C6sm_ALQzlQ&s=10", alt: "Shocked cat meme", caption: "When the exam date is suddenly not a suggestion." },
+        { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGTD3oFLTLFRl1zR4slTZbt0lApibAUwzmgOnKwZzHew&s=10", alt: "Standing kitten meme", caption: "Me, standing here, waiting for motivation to load." },
+        { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs5sz5Qfc7a7zZdynJG7WJqbBhjlzTxhQYaLDvccS4Cw&s=10", alt: "Cat hits another cat meme", caption: "My procrastination and my deadline having a meeting." },
+        { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRo57BL1KcsUQbIdzgA4RkSG7xwdAqUCIrBdgwokZqh0w&s=10", alt: "Sad cat memes", caption: "Me after reading the rubric and realizing it has numbers." },
+        { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREP4dw_I3pAXaFI2FRBHXDc_-MT9dAkRPuM82nrPYTkg&s=10", alt: "Cat meme framed wall art", caption: "Manifesting a grade so good it belongs in a frame." },
+        { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeKYNCI4nF2lXoSmnsHyQOuEh20XWMPBQI3zWEi-Dvng&s=10", alt: "Cat GIF meme", caption: "My brain buffering during the lecture, respectfully." },
+        { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJvOx91iUBCTrQuXp1NGjzGKL4XtHwqqBjXESpnb8sgQ&s=10", alt: "Guide to making a cat meme", caption: "Step one: add cat. Step two: call it academic support." },
+        { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAGY2y1YSuF4e6BjaOGPVH6E5Lam_pLUcskNG-Mz0bxA&s=10", alt: "Kawaii cat sticker pack", caption: "Study notes, but the emotional support cast is stacked." },
+        { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKqf1bnWX3sMF-DDWyyUaMWtar0hXnCj-R7qJ0aDh5fA&s=10", alt: "Cat meme sticker pack", caption: "Me assigning a tiny sticker to every completed task." },
+        { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsYW0rMJSZvn2HYPZ07R59TsHxProlICJBCIx6WLv43Q&s=10", alt: "Cat meme stickers", caption: "Decorating the planner because the planner deserves lore." },
+        { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRS7nWNma6iV68TjUOHovwFRLuDpS-6KUaXqxlSiOP_Dg&s=10", alt: "Creative cat stickers", caption: "A tiny cat sticker is basically a productivity consultant." },
+        { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUoTXPh-uMj39OaszhWUMJRwYkL09XQtTEP_d6jh0vwQ&s=10", alt: "Cat meme from a cat community", caption: "Me asking the internet if anyone has the exact right meme." },
+        { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsazJSSfuXBUwdO3sbGivwQZbApFmuVSN_NaFa_T6MGg&s=10", alt: "Cat stickers for chats", caption: "Sending a cat reaction instead of explaining my study status." },
+        { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOq1vunhZlTpkkIX1T86vTAHx9QZ9EwVYKfSHinmuWIQ&s=10", alt: "Wah cat reaction GIF", caption: "When the lecturer says ‘this part is optional’ and tests it anyway." }
+      ];
+      let memeIndex = 0;
+      const certificateThemeNames = { peach: "Peach pop", ocean: "Ocean day", mint: "Minty fresh", berry: "Berry sweet", night: "Midnight star" };
+      let activeCertificateId = null;
+      let activeCertificateTheme = "peach";
+      let editingId = null;
+      let quoteIndex = Math.floor(Date.now() / 12000) % quotes.length;
+      let soundContext = null;
+      let clockStage = "hour";
+      let chosenHour = 9;
+      let chosenMinute = 0;
+      let chosenPeriod = "AM";
+      let visibleMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+
+      function getSoundContext() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        if (!soundContext) soundContext = new AudioContextClass();
+        if (soundContext.state === "suspended") soundContext.resume();
+        return soundContext;
+      }
+
+      function playClick() {
+        if (!uiSettings.buttonSounds) return;
+        const context = getSoundContext();
+        if (!context) return;
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        oscillator.type = "triangle";
+        oscillator.frequency.setValueAtTime(1250, context.currentTime);
+        oscillator.frequency.exponentialRampToValueAtTime(520, context.currentTime + 0.045);
+        gain.gain.setValueAtTime(0.075, context.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.05);
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+        oscillator.start();
+        oscillator.stop(context.currentTime + 0.052);
+      }
+
+      function playBigNoise() {
+        const context = getSoundContext();
+        if (!context) return;
+        const now = context.currentTime;
+        const master = context.createGain();
+        master.gain.setValueAtTime(0.2, now);
+        master.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+        master.connect(context.destination);
+        [0, 0.12, 0.24].forEach((offset, index) => {
+          const oscillator = context.createOscillator();
+          const layerGain = context.createGain();
+          oscillator.type = index === 1 ? "sawtooth" : "square";
+          oscillator.frequency.setValueAtTime([310, 420, 510][index], now + offset);
+          oscillator.frequency.exponentialRampToValueAtTime([180, 250, 290][index], now + offset + 0.62);
+          layerGain.gain.setValueAtTime(0.001, now + offset);
+          layerGain.gain.linearRampToValueAtTime(0.24, now + offset + 0.025);
+          layerGain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.65);
+          oscillator.connect(layerGain);
+          layerGain.connect(master);
+          oscillator.start(now + offset);
+          oscillator.stop(now + offset + 0.67);
+        });
+      }
+
+      function midiFrequency(midiNote) {
+        return 440 * Math.pow(2, (midiNote - 69) / 12);
+      }
+
+      function playStringPluck(midiNote, startTime, duration, profile, volume) {
+        if (!soundContext || !musicMaster) return;
+        const sampleRate = soundContext.sampleRate;
+        const frequency = midiFrequency(midiNote);
+        const period = Math.max(2, Math.round(sampleRate / frequency));
+        const length = Math.max(period + 2, Math.floor(sampleRate * Math.min(duration, 1.6)));
+        const buffer = soundContext.createBuffer(1, length, sampleRate);
+        const samples = buffer.getChannelData(0);
+        for (let i = 0; i < period; i++) samples[i] = (Math.random() * 2 - 1) * (1 - i / period * .25);
+        for (let i = period; i < length; i++) {
+          const neighbor = samples[i - period + 1] ?? samples[i - period];
+          samples[i] = (samples[i - period] + neighbor) * .499;
+        }
+        const source = soundContext.createBufferSource();
+        const tone = soundContext.createBiquadFilter();
+        const envelope = soundContext.createGain();
+        source.buffer = buffer;
+        tone.type = "lowpass";
+        tone.frequency.setValueAtTime(profile.cutoff, startTime);
+        envelope.gain.setValueAtTime(.001, startTime);
+        envelope.gain.linearRampToValueAtTime(volume, startTime + .004);
+        envelope.gain.exponentialRampToValueAtTime(.001, startTime + Math.max(.08, duration));
+        source.connect(tone);
+        tone.connect(envelope);
+        envelope.connect(musicMaster);
+        source.start(startTime);
+        source.stop(startTime + Math.min(duration + .03, 1.65));
+      }
+
+      function playMusicNote(midiNote, startTime, duration, profile, volume = profile.volume) {
+        if (!soundContext || !musicMaster) return;
+        if (profile.instrument === "guitar") {
+          playStringPluck(midiNote, startTime, duration, profile, volume);
+          return;
+        }
+        const filter = soundContext.createBiquadFilter();
+        const envelope = soundContext.createGain();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(profile.cutoff, startTime);
+        envelope.gain.setValueAtTime(.001, startTime);
+        const envelopeStyle = {
+          ambient: { attack: Math.min(.9, duration * .38), release: Math.max(.35, duration * .22), sustain: .72 },
+          keys: { attack: .008, release: .2, sustain: .42 },
+          piano: { attack: .004, release: .13, sustain: .18 },
+          rhodes: { attack: .012, release: .24, sustain: .34 },
+          guitar: { attack: .003, release: .11, sustain: .12 },
+          synth: { attack: .025, release: .16, sustain: .72 }
+        }[profile.instrument];
+        const attack = Math.min(envelopeStyle.attack, duration * .45);
+        envelope.gain.linearRampToValueAtTime(volume, startTime + attack);
+        envelope.gain.setTargetAtTime(volume * envelopeStyle.sustain, startTime + attack + .025, Math.max(.06, envelopeStyle.release));
+        envelope.gain.setTargetAtTime(.001, startTime + Math.max(attack + .04, duration - envelopeStyle.release), envelopeStyle.release);
+        if (profile.instrument === "keys" || profile.instrument === "rhodes") {
+          const carrier = soundContext.createOscillator();
+          const modulator = soundContext.createOscillator();
+          const modulationDepth = soundContext.createGain();
+          const tone = soundContext.createGain();
+          carrier.type = "sine";
+          modulator.type = "sine";
+          const frequency = midiFrequency(midiNote);
+          carrier.frequency.setValueAtTime(frequency, startTime);
+          modulator.frequency.setValueAtTime(frequency * (profile.instrument === "keys" ? 2.01 : 3.5), startTime);
+          modulationDepth.gain.setValueAtTime(frequency * (profile.instrument === "keys" ? .85 : .36), startTime);
+          modulationDepth.gain.exponentialRampToValueAtTime(1, startTime + Math.max(.09, duration * .35));
+          modulator.connect(modulationDepth);
+          modulationDepth.connect(carrier.frequency);
+          carrier.connect(tone);
+          tone.connect(filter);
+          tone.gain.setValueAtTime(1, startTime);
+          envelope.connect(musicMaster);
+          modulator.start(startTime);
+          carrier.start(startTime);
+          modulator.stop(startTime + duration + .08);
+          carrier.stop(startTime + duration + .08);
+          return;
+        }
+        const voices = {
+          ambient: [["sine", 1, .72, 0], ["triangle", 2, .16, 4]],
+          piano: [["triangle", 1, .62, 0], ["sine", 2, .26, 0], ["sine", 3, .08, 0]],
+          synth: [["sawtooth", 1, .52, 0], ["square", 1, .2, 4], ["sawtooth", 2, .28, -3]]
+        }[profile.instrument];
+        voices.forEach(([type, ratio, level, detune]) => {
+          const oscillator = soundContext.createOscillator();
+          const voiceGain = soundContext.createGain();
+          oscillator.type = type;
+          oscillator.frequency.setValueAtTime(midiFrequency(midiNote) * ratio, startTime);
+          oscillator.detune.setValueAtTime(detune, startTime);
+          voiceGain.gain.setValueAtTime(level, startTime);
+          oscillator.connect(voiceGain);
+          voiceGain.connect(filter);
+          oscillator.start(startTime);
+          oscillator.stop(startTime + duration + .08);
+        });
+        filter.connect(envelope);
+        envelope.connect(musicMaster);
+      }
+
+      function playKick(startTime, volume = .1) {
+        if (!soundContext || !musicMaster) return;
+        const oscillator = soundContext.createOscillator();
+        const envelope = soundContext.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(125, startTime);
+        oscillator.frequency.exponentialRampToValueAtTime(42, startTime + .16);
+        envelope.gain.setValueAtTime(volume, startTime);
+        envelope.gain.exponentialRampToValueAtTime(.001, startTime + .2);
+        oscillator.connect(envelope);
+        envelope.connect(musicMaster);
+        oscillator.start(startTime);
+        oscillator.stop(startTime + .22);
+      }
+
+      function playBrush(startTime, volume = .018, duration = .09) {
+        if (!soundContext || !musicMaster) return;
+        const sampleCount = Math.max(1, Math.floor(soundContext.sampleRate * duration));
+        const noise = soundContext.createBuffer(1, sampleCount, soundContext.sampleRate);
+        const data = noise.getChannelData(0);
+        for (let i = 0; i < sampleCount; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / sampleCount);
+        const source = soundContext.createBufferSource();
+        const filter = soundContext.createBiquadFilter();
+        const envelope = soundContext.createGain();
+        source.buffer = noise;
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(2600, startTime);
+        filter.Q.setValueAtTime(.7, startTime);
+        envelope.gain.setValueAtTime(volume, startTime);
+        envelope.gain.exponentialRampToValueAtTime(.001, startTime + duration);
+        source.connect(filter);
+        filter.connect(envelope);
+        envelope.connect(musicMaster);
+        source.start(startTime);
+        source.stop(startTime + duration);
+      }
+
+      function scheduleMusic() {
+        if (!musicActive || !soundContext || !musicMaster) return;
+        const profile = musicProfiles[selectedMusicGenre];
+        const beat = 60 / profile.bpm;
+        const horizon = soundContext.currentTime + 1.4;
+        while (musicNextTime < horizon) {
+          const step = musicStep % 16;
+          const beatInBar = musicStep % 4;
+          const bar = Math.floor(musicStep / 4);
+          const progression = musicProgression[bar % 4];
+          const time = musicNextTime;
+          const chordTone = profile.chord[beatInBar % profile.chord.length];
+
+          if (profile.instrument === "ambient") {
+            if (beatInBar === 0) profile.chord.forEach((interval, index) => {
+              playMusicNote(musicRoot + progression + interval + (index === 2 ? 12 : 0), time, profile.padLength, profile, profile.padVolume);
+            });
+            if ([0, 3].includes(beatInBar) && Math.random() > .28) {
+              const degree = profile.motif[(musicStep + Math.floor(Math.random() * 2)) % profile.motif.length];
+              playMusicNote(musicRoot + 24 + degree, time, profile.noteLength, profile, profile.volume * .72);
+            }
+          } else if (profile.instrument === "keys") {
+            const swing = beatInBar % 2 ? beat * .09 : 0;
+            if (beatInBar === 0) profile.chord.forEach(interval => playMusicNote(musicRoot + progression + interval + 12, time, profile.padLength, profile, profile.padVolume));
+            if (Math.random() > .13) playMusicNote(musicRoot + progression + profile.motif[step % 8] + 12, time + swing, profile.noteLength, profile, profile.volume);
+            if (beatInBar === 0 || beatInBar === 2) playKick(time, .065);
+            if (beatInBar === 1 || beatInBar === 3) playBrush(time, .013, .07);
+          } else if (profile.instrument === "piano") {
+            if (beatInBar === 0) playMusicNote(musicRoot - 12 + progression, time, profile.padLength, profile, profile.padVolume * .8);
+            const arpeggio = profile.chord[beatInBar % profile.chord.length];
+            playMusicNote(musicRoot + progression + arpeggio + 12, time, profile.noteLength, profile, profile.volume);
+            if (beatInBar === 2 && Math.random() > .4) playMusicNote(musicRoot + progression + profile.motif[(step + 2) % 8] + 24, time + beat * .18, profile.noteLength * .7, profile, profile.volume * .66);
+          } else if (profile.instrument === "rhodes") {
+            if (beatInBar === 0 || beatInBar === 2) profile.chord.forEach(interval => playMusicNote(musicRoot + progression + interval + 12, time, profile.padLength, profile, profile.padVolume));
+            const swing = beatInBar % 2 ? beat * .12 : 0;
+            playMusicNote(musicRoot + progression + profile.motif[step % 8] + 24, time + swing, profile.noteLength, profile, profile.volume);
+            playMusicNote(musicRoot - 12 + progression + (beatInBar % 2 ? 7 : 0), time, beat * .82, profile, profile.padVolume * 1.7);
+            if (beatInBar === 1 || beatInBar === 3) playBrush(time, .02, .12);
+          } else if (profile.instrument === "guitar") {
+            if (beatInBar === 0) playMusicNote(musicRoot - 12 + progression, time, beat * 1.6, profile, profile.padVolume * 1.8);
+            const strumTone = profile.chord[beatInBar % profile.chord.length];
+            playMusicNote(musicRoot + progression + strumTone + 12, time + (beatInBar ? .025 : 0), profile.noteLength, profile, profile.volume);
+            if (beatInBar === 1 || beatInBar === 3) playMusicNote(musicRoot + progression + profile.chord[(beatInBar + 1) % 3] + 12, time + .08, profile.noteLength * .85, profile, profile.volume * .72);
+            if (beatInBar === 0 || beatInBar === 2) playKick(time, .045);
+          } else if (profile.instrument === "synth") {
+            if (beatInBar === 0) profile.chord.forEach(interval => playMusicNote(musicRoot + progression + interval, time, profile.padLength, profile, profile.padVolume));
+            const arp = profile.motif[step % profile.motif.length];
+            playMusicNote(musicRoot + progression + arp + 12, time, profile.noteLength, profile, profile.volume);
+            playMusicNote(musicRoot - 12 + progression, time, beat * .82, profile, profile.padVolume * 2.2);
+            if (beatInBar === 0 || beatInBar === 2) playKick(time, .12);
+            if (beatInBar === 1 || beatInBar === 3) playBrush(time, .026, .055);
+          }
+          musicNextTime += beat;
+          musicStep++;
+        }
+      }
+
+      function stopMusic(updateStatus = true) {
+        musicActive = false;
+        if (musicTimer !== null) {
+          window.clearInterval(musicTimer);
+          musicTimer = null;
+        }
+        if (musicMaster && soundContext) {
+          const oldMaster = musicMaster;
+          oldMaster.gain.cancelScheduledValues(soundContext.currentTime);
+          oldMaster.gain.setTargetAtTime(.001, soundContext.currentTime, .08);
+          window.setTimeout(() => oldMaster.disconnect(), 700);
+          musicMaster = null;
+        }
+        if (updateStatus) musicStatus.textContent = "Session paused. Pick a genre whenever you want another random instrumental.";
+      }
+
+      async function startMusic() {
+        const context = getSoundContext();
+        if (!context) {
+          musicStatus.textContent = "This browser does not support generated audio.";
+          return;
+        }
+        try {
+          if (context.state !== "running") await context.resume();
+        } catch {
+          musicStatus.textContent = "Audio is blocked by the browser. Tap Play again to start the instrumental.";
+          return;
+        }
+        stopMusic(false);
+        const profile = musicProfiles[selectedMusicGenre];
+        musicMaster = context.createGain();
+        musicMaster.gain.setValueAtTime(.001, context.currentTime);
+        musicMaster.gain.linearRampToValueAtTime(.82, context.currentTime + .8);
+        musicMaster.connect(context.destination);
+        musicRoot = 45 + Math.floor(Math.random() * 8);
+        const progressions = [[0, 5, 3, 4], [0, 3, 5, 4], [0, 4, 5, 3], [0, 5, 4, 3]];
+        musicProgression = progressions[Math.floor(Math.random() * progressions.length)];
+        musicStep = 0;
+        musicNextTime = context.currentTime + .08;
+        musicActive = true;
+        scheduleMusic();
+        musicTimer = window.setInterval(scheduleMusic, 120);
+        musicStatus.textContent = `Playing a new random ${profile.label} instrumental with its own sound and groove. No vocals or lyrics.`;
+      }
+
+      function beginGame() {
+        if (gameAnimationFrame !== null) cancelAnimationFrame(gameAnimationFrame);
+        gameRunning = true;
+        gameBird = { x: 77, y: 205, velocity: -1.5, radius: 13 };
+        gamePipes = [];
+        gameFrames = 0;
+        gameScore = 0;
+        gameScoreElement.textContent = "0";
+        gameStartButton.textContent = "Restart game";
+        gameFlapButton.disabled = false;
+        gameStatus.textContent = "Flap through the gaps. Tiny taps are the strat.";
+        gameCanvas.focus();
+        gameAnimationFrame = requestAnimationFrame(gameLoop);
+      }
+
+      function flapGameBird() {
+        if (!gameRunning) return;
+        gameBird.velocity = -5.4;
+      }
+
+      function endGame() {
+        gameRunning = false;
+        gameAnimationFrame = null;
+        gameFlapButton.disabled = true;
+        gameStartButton.textContent = "Play again";
+        if (gameScore > gameBest) {
+          gameBest = gameScore;
+          gameBestElement.textContent = String(gameBest);
+          try { localStorage.setItem("study-flap-best-v1", String(gameBest)); } catch {}
+          gameStatus.textContent = `New best: ${gameBest}. The bird has plot armor now.`;
+        } else {
+          gameStatus.textContent = `Bonk. Score: ${gameScore}. The comeback starts with one more tap.`;
+        }
+        drawGame();
+      }
+
+      function gameLoop() {
+        if (!gameRunning) {
+          gameAnimationFrame = null;
+          return;
+        }
+        gameFrames++;
+        gameBird.velocity += .31;
+        gameBird.y += gameBird.velocity;
+
+        if (gameFrames % 94 === 0) {
+          const gapTop = 93 + Math.random() * 166;
+          gamePipes.push({ x: gameCanvas.width + 8, gapTop, scored: false });
+        }
+
+        for (const pipe of gamePipes) {
+          pipe.x -= 2.35;
+          const gapBottom = pipe.gapTop + gameGap;
+          const birdLeft = gameBird.x - gameBird.radius;
+          const birdRight = gameBird.x + gameBird.radius;
+          const birdTop = gameBird.y - gameBird.radius;
+          const birdBottom = gameBird.y + gameBird.radius;
+          if (birdRight > pipe.x && birdLeft < pipe.x + gamePipeWidth && (birdTop < pipe.gapTop || birdBottom > gapBottom)) {
+            endGame();
+            return;
+          }
+          if (!pipe.scored && pipe.x + gamePipeWidth < gameBird.x) {
+            pipe.scored = true;
+            gameScore++;
+            gameScoreElement.textContent = String(gameScore);
+          }
+        }
+        gamePipes = gamePipes.filter(pipe => pipe.x + gamePipeWidth > -10);
+        if (gameBird.y - gameBird.radius < 0 || gameBird.y + gameBird.radius > gameCanvas.height - gameGroundHeight) {
+          endGame();
+          return;
+        }
+        drawGame();
+        gameAnimationFrame = requestAnimationFrame(gameLoop);
+      }
+
+      function drawGame() {
+        const ctx = gameContext;
+        const width = gameCanvas.width;
+        const height = gameCanvas.height;
+        const groundY = height - gameGroundHeight;
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = "#a8eaff";
+        ctx.fillRect(0, 0, width, height);
+
+        // Soft cloud puffs and distant hills give the little game its own scene.
+        ctx.fillStyle = "rgba(255,255,255,.82)";
+        [[45, 72, 23], [218, 110, 18], [147, 48, 14]].forEach(([x, y, radius]) => {
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.arc(x + radius * .8, y + 5, radius * .72, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.fillStyle = "#b9e69e";
+        ctx.beginPath();
+        ctx.moveTo(0, groundY - 48);
+        ctx.quadraticCurveTo(74, groundY - 112, 150, groundY - 48);
+        ctx.quadraticCurveTo(235, groundY - 117, width, groundY - 41);
+        ctx.lineTo(width, groundY);
+        ctx.lineTo(0, groundY);
+        ctx.fill();
+
+        gamePipes.forEach(pipe => {
+          const gapBottom = pipe.gapTop + gameGap;
+          ctx.fillStyle = "#75c875";
+          ctx.strokeStyle = "#29251f";
+          ctx.lineWidth = 3;
+          ctx.fillRect(pipe.x, 0, gamePipeWidth, pipe.gapTop - 14);
+          ctx.strokeRect(pipe.x, -2, gamePipeWidth, pipe.gapTop - 12);
+          ctx.fillRect(pipe.x - 5, pipe.gapTop - 18, gamePipeWidth + 10, 18);
+          ctx.strokeRect(pipe.x - 5, pipe.gapTop - 18, gamePipeWidth + 10, 18);
+          ctx.fillRect(pipe.x, gapBottom + 14, gamePipeWidth, groundY - gapBottom);
+          ctx.strokeRect(pipe.x, gapBottom + 14, gamePipeWidth, groundY - gapBottom);
+          ctx.fillRect(pipe.x - 5, gapBottom, gamePipeWidth + 10, 18);
+          ctx.strokeRect(pipe.x - 5, gapBottom, gamePipeWidth + 10, 18);
+        });
+
+        ctx.fillStyle = "#d5f17b";
+        ctx.fillRect(0, groundY, width, gameGroundHeight);
+        ctx.fillStyle = "#29251f";
+        ctx.fillRect(0, groundY, width, 4);
+        for (let x = 0; x < width; x += 28) {
+          ctx.fillStyle = x % 56 === 0 ? "#95cc63" : "#b3e56e";
+          ctx.fillRect(x, groundY + 8, 14, 5);
+        }
+
+        const bird = gameBird;
+        ctx.save();
+        ctx.translate(bird.x, bird.y);
+        ctx.rotate(Math.max(-.35, Math.min(.55, bird.velocity * .055)));
+        ctx.fillStyle = "#ff6499";
+        ctx.strokeStyle = "#29251f";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 15, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#ffb1cf";
+        ctx.beginPath();
+        ctx.ellipse(-6, 3, 7, 5, -.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#fff";
+        ctx.beginPath();
+        ctx.arc(7, -5, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#29251f";
+        ctx.beginPath();
+        ctx.arc(8, -5, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ff995f";
+        ctx.beginPath();
+        ctx.moveTo(13, 0);
+        ctx.lineTo(23, 3);
+        ctx.lineTo(13, 6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        if (!gameRunning) {
+          ctx.fillStyle = "rgba(255,255,255,.68)";
+          ctx.fillRect(0, 0, width, height);
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#29251f";
+          ctx.font = "900 25px system-ui, sans-serif";
+          ctx.fillText(gameFrames > 0 ? "BONK." : "READY?", width / 2, height / 2 - 8);
+          ctx.font = "700 13px system-ui, sans-serif";
+          ctx.fillText(gameFrames > 0 ? `Score ${gameScore} · run it back` : "Tap start to enter the plot", width / 2, height / 2 + 18);
+        }
+      }
+
+      gameStartButton.addEventListener("click", beginGame);
+      gameFlapButton.addEventListener("click", flapGameBird);
+      gameCanvas.addEventListener("pointerdown", event => {
+        event.preventDefault();
+        gameCanvas.focus();
+        flapGameBird();
+      });
+      gameCanvas.addEventListener("keydown", event => {
+        if (event.code === "Space" || event.code === "ArrowUp") {
+          event.preventDefault();
+          flapGameBird();
+        }
+      });
+      drawGame();
+
+      function renderMeme() {
+        const meme = memes[memeIndex];
+        memeImage.src = meme.src;
+        memeImage.alt = meme.alt;
+        memeImage.hidden = false;
+        memeCaption.textContent = meme.caption;
+        memeSource.textContent = `Cat meme ${memeIndex + 1} of ${memes.length} · supplied reference`;
+        memePosition.textContent = `${String(memeIndex + 1).padStart(2, "0")} / ${memes.length}`;
+      }
+
+      document.getElementById("meme-prev").addEventListener("click", () => {
+        memeIndex = (memeIndex - 1 + memes.length) % memes.length;
+        renderMeme();
+      });
+      document.getElementById("meme-next").addEventListener("click", () => {
+        memeIndex = (memeIndex + 1) % memes.length;
+        renderMeme();
+      });
+      memeImage.addEventListener("error", () => {
+        memeImage.hidden = true;
+        memeSource.textContent = `Image ${memeIndex + 1} could not load from its supplied thumbnail link.`;
+      });
+      renderMeme();
+
+      document.addEventListener("click", event => {
+        const button = event.target.closest("button");
+        if (!button) return;
+        playClick();
+        if (button.id === "big-noise") playBigNoise();
+      }, true);
+
+      musicGenres.addEventListener("click", event => {
+        const choice = event.target.closest("[data-genre]");
+        if (!choice) return;
+        selectedMusicGenre = choice.dataset.genre;
+        musicGenres.querySelectorAll("[data-genre]").forEach(button => {
+          button.setAttribute("aria-pressed", String(button === choice));
+        });
+        if (musicActive) startMusic();
+      });
+      document.getElementById("music-play").addEventListener("click", startMusic);
+      document.getElementById("music-stop").addEventListener("click", () => stopMusic());
+
+      function updateClockReadout() {
+        const minute = String(chosenMinute).padStart(2, "0");
+        clockReadout.textContent = `${chosenHour}:${minute} ${chosenPeriod}`;
+      }
+
+      function syncClockDisplay() {
+        if (!timeInput.value) {
+          clockValue.textContent = "Pick a time";
+          return;
+        }
+        const [hours, minutes] = timeInput.value.split(":").map(Number);
+        const period = hours >= 12 ? "PM" : "AM";
+        const hour12 = hours % 12 || 12;
+        clockValue.textContent = `${hour12}:${String(minutes).padStart(2, "0")} ${period}`;
+      }
+
+      function syncDateDisplay() {
+        dateValue.textContent = dateInput.value ? formatDate(dateInput.value) : "Pick a date";
+      }
+
+      function syncCategoryChoice() {
+        categoryPicker.querySelectorAll("[data-category]").forEach(button => {
+          button.setAttribute("aria-pressed", String(button.dataset.category === categoryInput.value));
+        });
+        const isCustom = categoryInput.value === "custom";
+        customCategoryWrap.hidden = !isCustom;
+        return isCustom;
+      }
+
+      function dateToInputValue(date) {
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+      }
+
+      function openCalendar() {
+        const selected = dateInput.value ? new Date(`${dateInput.value}T12:00:00`) : new Date();
+        visibleMonth = new Date(selected.getFullYear(), selected.getMonth(), 1);
+        calendarPanel.hidden = false;
+        calendarLaunch.setAttribute("aria-expanded", "true");
+        drawCalendar();
+      }
+
+      function closeCalendar() {
+        calendarPanel.hidden = true;
+        calendarLaunch.setAttribute("aria-expanded", "false");
+        calendarLaunch.focus();
+      }
+
+      function drawCalendar() {
+        const year = visibleMonth.getFullYear();
+        const month = visibleMonth.getMonth();
+        calendarMonth.textContent = new Intl.DateTimeFormat(undefined, { month: "long", year: "numeric" }).format(visibleMonth);
+        calendarGrid.replaceChildren();
+        ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].forEach(day => {
+          const heading = document.createElement("span");
+          heading.className = "calendar-weekday";
+          heading.setAttribute("role", "columnheader");
+          heading.textContent = day;
+          calendarGrid.append(heading);
+        });
+        const firstWeekday = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        for (let blank = 0; blank < firstWeekday; blank++) {
+          const spacer = document.createElement("span");
+          spacer.className = "calendar-blank";
+          spacer.setAttribute("aria-hidden", "true");
+          calendarGrid.append(spacer);
+        }
+        const today = dateToInputValue(new Date());
+        for (let day = 1; day <= daysInMonth; day++) {
+          const date = new Date(year, month, day);
+          const value = dateToInputValue(date);
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "calendar-day";
+          if (value === dateInput.value) button.classList.add("selected");
+          if (value === today) button.classList.add("today");
+          button.textContent = String(day);
+          button.setAttribute("aria-label", new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" }).format(date));
+          button.addEventListener("click", () => {
+            dateInput.value = value;
+            syncDateDisplay();
+            closeCalendar();
+          });
+          calendarGrid.append(button);
+        }
+      }
+
+      function openClock() {
+        if (timeInput.value) {
+          const [hours, minutes] = timeInput.value.split(":").map(Number);
+          chosenHour = hours % 12 || 12;
+          chosenMinute = minutes;
+          chosenPeriod = hours >= 12 ? "PM" : "AM";
+        } else {
+          chosenHour = 9;
+          chosenMinute = 0;
+          chosenPeriod = "AM";
+        }
+        clockStage = "hour";
+        clockPanel.hidden = false;
+        clockLaunch.setAttribute("aria-expanded", "true");
+        drawClock();
+      }
+
+      function closeClock() {
+        clockPanel.hidden = true;
+        clockLaunch.setAttribute("aria-expanded", "false");
+        clockLaunch.focus();
+      }
+
+      function drawClock() {
+        const isHour = clockStage === "hour";
+        const labels = isHour
+          ? Array.from({ length: 12 }, (_, index) => String(index + 1))
+          : Array.from({ length: 12 }, (_, index) => String(index * 5).padStart(2, "0"));
+        clockPanelTitle.textContent = isHour ? "Pick an hour" : clockStage === "minute" ? "Pick the minutes" : "AM or PM?";
+        clockHint.textContent = isHour ? "Choose the hour" : clockStage === "minute" ? "Choose a minute mark" : "Set the vibe, then you’re done";
+        clockPeriods.hidden = clockStage !== "period";
+        clockPeriods.querySelectorAll("[data-period]").forEach(button => {
+          button.classList.toggle("selected", button.dataset.period === chosenPeriod);
+        });
+        updateClockReadout();
+        clockDial.replaceChildren();
+        labels.forEach((label, index) => {
+          const angle = (index * 30 - 90) * Math.PI / 180;
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "dial-number";
+          button.textContent = label;
+          button.style.left = `${50 + Math.cos(angle) * 40}%`;
+          button.style.top = `${50 + Math.sin(angle) * 40}%`;
+          button.setAttribute("aria-label", isHour ? `${label} o’clock` : `${label} minutes`);
+          button.addEventListener("click", () => {
+            if (clockStage === "hour") {
+              chosenHour = Number(label);
+              clockStage = "minute";
+            } else if (clockStage === "minute") {
+              chosenMinute = Number(label);
+              clockStage = "period";
+            }
+            drawClock();
+          });
+          clockDial.append(button);
+        });
+      }
+
+      clockLaunch.addEventListener("click", openClock);
+      calendarLaunch.addEventListener("click", openCalendar);
+      document.getElementById("calendar-prev").addEventListener("click", () => {
+        visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() - 1, 1);
+        drawCalendar();
+      });
+      document.getElementById("calendar-next").addEventListener("click", () => {
+        visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 1);
+        drawCalendar();
+      });
+      document.getElementById("calendar-close").addEventListener("click", closeCalendar);
+      document.getElementById("calendar-clear").addEventListener("click", () => {
+        dateInput.value = "";
+        syncDateDisplay();
+        closeCalendar();
+      });
+      document.getElementById("calendar-today").addEventListener("click", () => {
+        dateInput.value = dateToInputValue(new Date());
+        syncDateDisplay();
+        closeCalendar();
+      });
+      categoryPicker.addEventListener("click", event => {
+        const choice = event.target.closest("[data-category]");
+        if (!choice) return;
+        categoryInput.value = choice.dataset.category;
+        const isCustom = syncCategoryChoice();
+        if (isCustom) customCategoryInput.focus();
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !clockPanel.hidden) closeClock();
+        if (event.key === "Escape" && !calendarPanel.hidden) closeCalendar();
+      });
+      document.getElementById("clock-close").addEventListener("click", closeClock);
+      document.getElementById("clock-clear").addEventListener("click", () => {
+        timeInput.value = "";
+        syncClockDisplay();
+        closeClock();
+      });
+      clockPeriods.addEventListener("click", event => {
+        const periodButton = event.target.closest("[data-period]");
+        if (!periodButton) return;
+        chosenPeriod = periodButton.dataset.period;
+        let hours = chosenHour % 12;
+        if (chosenPeriod === "PM") hours += 12;
+        timeInput.value = `${String(hours).padStart(2, "0")}:${String(chosenMinute).padStart(2, "0")}`;
+        syncClockDisplay();
+        closeClock();
+      });
+      let tasks = loadTasks();
+      let activityDays = loadActivityDays();
+      let certificates = loadCertificates();
+
+      function loadTasks() {
+        try {
+          const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          if (!Array.isArray(stored)) return [];
+          return stored.filter(task => task && typeof task.id === "string" && typeof task.subject === "string" && typeof task.examDate === "string")
+            .map(task => ({ id: task.id, subject: task.subject, examDate: task.examDate, completed: Boolean(task.completed), completedAt: task.completedAt || "", category: task.category || "Exams", time: task.time || "" }));
+        } catch {
+          return [];
+        }
+      }
+
+      function loadActivityDays() {
+        try {
+          const stored = JSON.parse(localStorage.getItem(ACTIVITY_KEY) || "[]");
+          return Array.isArray(stored) ? [...new Set(stored.filter(day => /^\d{4}-\d{2}-\d{2}$/.test(day)))].sort() : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function loadCertificates() {
+        try {
+          const stored = JSON.parse(localStorage.getItem(CERTIFICATE_KEY) || "[]");
+          if (!Array.isArray(stored)) return [];
+          return stored.filter(cert => cert && typeof cert.id === "string" && Number.isFinite(Number(cert.days)))
+            .map(cert => ({
+              id: cert.id,
+              days: Number(cert.days),
+              awardedAt: typeof cert.awardedAt === "string" ? cert.awardedAt : "",
+              title: typeof cert.title === "string" ? cert.title : `${cert.days}-Day Study Streak`,
+              recipient: typeof cert.recipient === "string" ? cert.recipient : "Study Legend",
+              message: typeof cert.message === "string" ? cert.message : "For showing up, again and again.",
+              theme: certificateThemeNames[cert.theme] ? cert.theme : "peach"
+            }));
+        } catch {
+          return [];
+        }
+      }
+
+      function saveTasks() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+        } catch {
+          errorMessage.textContent = "Your browser couldn’t save changes, but your tasks are still here for this visit.";
+        }
+      }
+
+      function saveActivityDays() {
+        try { localStorage.setItem(ACTIVITY_KEY, JSON.stringify(activityDays)); }
+        catch { errorMessage.textContent = "Your streak couldn’t be saved by this browser right now."; }
+      }
+
+      function saveCertificates() {
+        try { localStorage.setItem(CERTIFICATE_KEY, JSON.stringify(certificates)); }
+        catch { certificateNotice.textContent = "Your certificates are still here for this visit, but this browser couldn’t save them."; }
+      }
+
+      function formatDate(dateString) {
+        const [year, month, day] = dateString.split("-").map(Number);
+        const date = new Date(year, month - 1, day);
+        return new Intl.DateTimeFormat(undefined, { month: "long", day: "numeric", year: "numeric" }).format(date);
+      }
+
+      function shiftIsoDay(day, offset) {
+        const [year, month, date] = day.split("-").map(Number);
+        const shifted = new Date(year, month - 1, date);
+        shifted.setDate(shifted.getDate() + offset);
+        return dateToInputValue(shifted);
+      }
+
+      function todayIsoDay() {
+        return dateToInputValue(new Date());
+      }
+
+      function streakEndingOn(day) {
+        const activeDays = new Set(activityDays);
+        let cursor = day;
+        let streak = 0;
+        while (activeDays.has(cursor)) {
+          streak++;
+          cursor = shiftIsoDay(cursor, -1);
+        }
+        return streak;
+      }
+
+      function currentStreak() {
+        const today = todayIsoDay();
+        const todayStreak = streakEndingOn(today);
+        if (todayStreak) return todayStreak;
+        const yesterday = shiftIsoDay(today, -1);
+        return streakEndingOn(yesterday);
+      }
+
+      function recordStudyDay() {
+        const today = todayIsoDay();
+        if (!activityDays.includes(today)) {
+          activityDays.push(today);
+          activityDays.sort();
+          saveActivityDays();
+        }
+        const streak = streakEndingOn(today);
+        if (streak > 0 && streak % 7 === 0) {
+          const startDay = shiftIsoDay(today, 1 - streak);
+          const id = `${startDay}-${streak}`;
+          if (!certificates.some(cert => cert.id === id)) {
+            certificates.push({
+              id,
+              days: streak,
+              awardedAt: today,
+              title: `${streak}-Day Study Streak`,
+              recipient: "Study Legend",
+              message: "For showing up, again and again.",
+              theme: "peach"
+            });
+            saveCertificates();
+          }
+        }
+      }
+
+      function renderCertificates() {
+        const streak = currentStreak();
+        const withinWeek = streak % 7;
+        const progress = withinWeek;
+        const daysToGo = progress === 0 ? 7 : 7 - progress;
+        streakBadge.textContent = `${streak}-day streak`;
+        const labelParts = streakLabel.querySelectorAll("span");
+        labelParts[0].textContent = certificates.length ? "Next certificate" : "First certificate";
+        labelParts[1].textContent = `${daysToGo} ${daysToGo === 1 ? "day" : "days"} to go`;
+        streakFill.style.width = `${(progress / 7) * 100}%`;
+        streakTrack.setAttribute("aria-valuenow", String(progress));
+
+        const latest = [...certificates].sort((a, b) => (a.awardedAt || "").localeCompare(b.awardedAt || "")).at(-1);
+        certificateNotice.textContent = latest
+          ? `Certificate unlocked for your ${latest.days}-day streak. Edit its title, message, recipient, or theme whenever you like.`
+          : streak
+            ? `${streak} consecutive ${streak === 1 ? "day" : "days"} logged. Keep completing at least one task each day to unlock your first certificate.`
+            : "Finish at least one task each day to start your streak. Seven consecutive days unlocks your first certificate.";
+
+        certificateList.replaceChildren();
+        [...certificates].sort((a, b) => a.days - b.days || (a.awardedAt || "").localeCompare(b.awardedAt || "")).forEach((cert, index) => {
+          const card = document.createElement("article");
+          card.className = "certificate-card";
+          const preview = document.createElement("div");
+          preview.className = "certificate-preview";
+          preview.dataset.theme = cert.theme;
+          const ribbon = document.createElement("span");
+          ribbon.className = "certificate-ribbon";
+          ribbon.textContent = `CERTIFIED LEGEND · CERTIFICATE ${index + 1}`;
+          const title = document.createElement("h3");
+          title.textContent = cert.title;
+          const awarded = document.createElement("p");
+          awarded.textContent = "This one goes to";
+          const recipient = document.createElement("strong");
+          recipient.className = "certificate-recipient";
+          recipient.textContent = cert.recipient;
+          const message = document.createElement("p");
+          message.textContent = cert.message;
+          const date = document.createElement("p");
+          date.textContent = `${cert.days} days in a row${cert.awardedAt ? ` · ${formatDate(cert.awardedAt)}` : ""}`;
+          preview.append(ribbon, title, awarded, recipient, message, date);
+          const edit = document.createElement("button");
+          edit.type = "button";
+          edit.className = "certificate-edit";
+          edit.textContent = "Edit this certificate";
+          edit.addEventListener("click", () => openCertificateEditor(cert));
+          card.append(preview, edit);
+          certificateList.append(card);
+        });
+      }
+
+      function openCertificateEditor(cert) {
+        activeCertificateId = cert.id;
+        activeCertificateTheme = cert.theme;
+        certificateTitleInput.value = cert.title;
+        certificateRecipientInput.value = cert.recipient;
+        certificateMessageInput.value = cert.message;
+        certificateThemes.querySelectorAll("[data-theme]").forEach(button => {
+          button.setAttribute("aria-pressed", String(button.dataset.theme === activeCertificateTheme));
+        });
+        certificateEditor.hidden = false;
+        certificateEditor.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        certificateTitleInput.focus();
+      }
+
+      certificateThemes.addEventListener("click", event => {
+        const choice = event.target.closest("[data-theme]");
+        if (!choice) return;
+        activeCertificateTheme = choice.dataset.theme;
+        certificateThemes.querySelectorAll("[data-theme]").forEach(button => {
+          button.setAttribute("aria-pressed", String(button === choice));
+        });
+      });
+      document.getElementById("certificate-save").addEventListener("click", () => {
+        const certificate = certificates.find(cert => cert.id === activeCertificateId);
+        if (!certificate) return;
+        certificate.title = certificateTitleInput.value.trim() || `${certificate.days}-Day Study Streak`;
+        certificate.recipient = certificateRecipientInput.value.trim() || "Study Legend";
+        certificate.message = certificateMessageInput.value.trim() || "For showing up, again and again.";
+        certificate.theme = certificateThemeNames[activeCertificateTheme] ? activeCertificateTheme : "peach";
+        saveCertificates();
+        certificateEditor.hidden = true;
+        renderCertificates();
+      });
+      document.getElementById("certificate-cancel").addEventListener("click", () => {
+        certificateEditor.hidden = true;
+        activeCertificateId = null;
+      });
+
+      function render() {
+        taskList.replaceChildren();
+        if (tasks.length === 0) {
+          const empty = document.createElement("li");
+          empty.className = "empty-state";
+          empty.innerHTML = '<span class="empty-icon" aria-hidden="true">NO TASKS DETECTED</span><p>The plot is currently on pause.<br>Add a task to begin the comeback arc.</p>';
+          taskList.append(empty);
+        } else {
+          for (const task of tasks) {
+            const item = document.createElement("li");
+            item.className = `task-item${task.completed ? " completed" : ""}`;
+
+            const checkLabel = document.createElement("label");
+            checkLabel.className = "check-wrap";
+            checkLabel.setAttribute("aria-label", `Mark ${task.subject} as ${task.completed ? "not completed" : "completed"}`);
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = task.completed;
+            checkbox.setAttribute("aria-label", `Mark ${task.subject} as complete`);
+            checkbox.addEventListener("change", () => {
+              task.completed = checkbox.checked;
+              task.completedAt = task.completed ? todayIsoDay() : "";
+              if (task.completed) recordStudyDay();
+              saveTasks();
+              render();
+            });
+            checkLabel.append(checkbox);
+
+            const copy = document.createElement("div");
+            copy.className = "task-copy";
+            const subject = document.createElement("div");
+            subject.className = "subject";
+            subject.textContent = task.subject;
+            const examDate = document.createElement("div");
+            examDate.className = "exam-date";
+            examDate.textContent = `${task.category === "Exams" ? "Exam" : task.category} · ${formatDate(task.examDate)}`;
+            const meta = document.createElement("div");
+            meta.className = "task-meta";
+            const categoryChip = document.createElement("span");
+            categoryChip.className = "task-chip";
+            categoryChip.textContent = task.category || "Exams";
+            meta.append(categoryChip);
+            if (task.time) {
+              const timeChip = document.createElement("span");
+              timeChip.className = "task-chip time";
+              timeChip.textContent = `TIME: ${new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(new Date(`2000-01-01T${task.time}`))}`;
+              meta.append(timeChip);
+            }
+            copy.append(subject, examDate, meta);
+
+            const actions = document.createElement("div");
+            actions.className = "task-actions";
+            const edit = document.createElement("button");
+            edit.className = "edit-button";
+            edit.type = "button";
+            edit.textContent = "✎";
+            edit.setAttribute("aria-label", `Edit ${task.subject}`);
+            edit.addEventListener("click", () => startEditing(task));
+            actions.append(edit);
+
+            const remove = document.createElement("button");
+            remove.className = "delete-button";
+            remove.type = "button";
+            remove.textContent = "✕";
+            remove.setAttribute("aria-label", `Delete ${task.subject}`);
+            remove.addEventListener("click", () => {
+              tasks = tasks.filter(entry => entry.id !== task.id);
+              saveTasks();
+              render();
+              subjectInput.focus();
+            });
+
+            actions.append(remove);
+            item.append(checkLabel, copy, actions);
+            taskList.append(item);
+          }
+        }
+
+        const total = tasks.length;
+        const completed = tasks.filter(task => task.completed).length;
+        const percentage = total === 0 ? 0 : Math.round((completed / total) * 100);
+        taskCount.textContent = String(total);
+        taskCount.setAttribute("aria-label", `${total} ${total === 1 ? "task" : "tasks"}`);
+        progressLabel.textContent = `${percentage}% complete · ${completed} of ${total} done`;
+        progressTrack.setAttribute("aria-valuenow", String(percentage));
+        progressFill.style.width = `${percentage}%`;
+        quoteElement.textContent = quotes[quoteIndex];
+        renderCertificates();
+      }
+
+      function startEditing(task) {
+        editingId = task.id;
+        subjectInput.value = task.subject;
+        dateInput.value = task.examDate;
+        syncDateDisplay();
+        timeInput.value = task.time || "";
+        syncClockDisplay();
+        const predefined = ["Exams", "Assignments", "Classes", "College hours"].includes(task.category);
+        categoryInput.value = predefined ? task.category : "custom";
+        syncCategoryChoice();
+        customCategoryInput.value = predefined ? "" : (task.category || "");
+        submitButton.textContent = "💾 Save changes";
+        errorMessage.textContent = "Editing this task — save when you’re done.";
+        subjectInput.focus();
+        form.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        errorMessage.textContent = "";
+        const subject = subjectInput.value.trim();
+        const examDate = dateInput.value;
+        let category = categoryInput.value;
+        if (category === "custom") {
+          category = customCategoryInput.value.trim();
+          if (!category) {
+            errorMessage.textContent = "Give your custom category a little name.";
+            customCategoryInput.focus();
+            return;
+          }
+        }
+        if (!subject) {
+          errorMessage.textContent = "Add a subject name to plant this task.";
+          subjectInput.focus();
+          return;
+        }
+        if (!examDate) {
+          errorMessage.textContent = "Choose an exam date for this task.";
+          dateInput.focus();
+          return;
+        }
+        if (editingId) {
+          const task = tasks.find(entry => entry.id === editingId);
+          if (task) Object.assign(task, { subject, examDate, category, time: timeInput.value });
+          editingId = null;
+        } else {
+          tasks.unshift({ id: `${Date.now()}-${Math.random().toString(36).slice(2)}`, subject, examDate, category, time: timeInput.value, completed: false });
+        }
+        saveTasks();
+        render();
+        form.reset();
+        syncDateDisplay();
+        syncClockDisplay();
+        syncCategoryChoice();
+        submitButton.textContent = "＋ Add Task";
+        subjectInput.focus();
+      });
+
+      render();
+      window.setInterval(() => {
+        quoteIndex = (quoteIndex + 1) % quotes.length;
+        quoteElement.textContent = quotes[quoteIndex];
+      }, 12000);
+    })();
+  </script>
+</body>
+</html>
